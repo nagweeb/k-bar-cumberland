@@ -1,0 +1,260 @@
+---
+/**
+ * Hand-drawn style locator map of Cumberland. A schematic, not a survey:
+ * it shows only the broad relationships (downtown by the river bend, Virginia Avenue
+ * running southeast through South Cumberland on the Maryland side, West Virginia
+ * across the North Branch of the Potomac) and is labelled "not to scale".
+ */
+---
+
+<figure class="cmap">
+  <svg viewBox="0 0 600 480" role="img" aria-labelledby="cmap-title cmap-desc">
+    <title id="cmap-title">Illustrated map of Cumberland, Maryland</title>
+    <desc id="cmap-desc">
+      A simplified, not-to-scale drawing. Downtown Cumberland and Interstate 68 are at the top left. Virginia Avenue runs
+      southeast from downtown through South Cumberland, with K Bar marked at 1118 Virginia Avenue. The North Branch of the
+      Potomac River bends around downtown, with West Virginia across the river.
+    </desc>
+
+    <rect x="6" y="6" width="588" height="468" rx="10" class="m-paper" />
+    <defs><clipPath id="cmap-clip"><rect x="18" y="18" width="564" height="444" rx="4" /></clipPath></defs>
+    <g clip-path="url(#cmap-clip)">
+
+    <!-- faint street grid on the Maryland side -->
+    <g class="m-grid">
+      <path d="M300 130 L560 180 M330 110 L330 230 M420 112 L410 270 M560 120 L552 300" />
+      <path d="M300 180 L560 240 M360 250 L560 300" />
+    </g>
+
+    <!-- mountains -->
+    <g class="m-hills">
+      <path d="M34 150 l24 -38 16 22 22 -36 26 48" />
+      <path d="M470 120 l18 -28 14 16 16 -24 18 36" />
+      <path d="M40 420 l20 -28 14 16 18 -26 22 38" />
+    </g>
+
+    <!-- river: up from the southwest, bending at downtown, then off to the southeast -->
+    <path class="m-river" d="M70 476 C 110 400, 150 320, 170 250 C 185 200, 210 180, 250 196 C 300 216, 360 270, 430 320 C 490 362, 550 392, 600 404" />
+    <text class="m-water" x="150" y="380" transform="rotate(-62 150 380)">North Branch Potomac</text>
+
+    <!-- I-68 -->
+    <path class="m-hwy" d="M18 92 C 140 70, 260 66, 420 56 C 480 52, 540 40, 582 34" />
+    <g transform="translate(400 58)">
+      <path class="m-shield" d="M-15 -14h30v12c0 10-7 16-15 19-8-3-15-9-15-19Z" />
+      <text class="m-shield-t" x="0" y="4" text-anchor="middle">68</text>
+    </g>
+
+    <!-- downtown -->
+    <g class="m-town">
+      <rect x="206" y="124" width="10" height="16" />
+      <rect x="220" y="116" width="12" height="24" />
+      <rect x="236" y="128" width="9" height="12" />
+      <path d="M250 140v-20l6-6 6 6v20Z" />
+    </g>
+    <text class="m-label" x="236" y="108" text-anchor="middle">Downtown</text>
+
+    <!-- Virginia Avenue -->
+    <path class="m-road-casing" d="M262 168 C 310 190, 360 220, 410 250 C 460 280, 520 300, 590 318" />
+    <path class="m-road" d="M262 168 C 310 190, 360 220, 410 250 C 460 280, 520 300, 590 318" />
+    <text class="m-road-t" x="440" y="254" transform="rotate(24 440 254)">Virginia Ave</text>
+
+    </g>
+    <rect x="18" y="18" width="564" height="444" rx="4" class="m-border" />
+
+    <!-- area labels -->
+    <rect x="396" y="184" width="148" height="22" class="m-chip" /><text class="m-area" x="470" y="200" text-anchor="middle">South Cumberland</text>
+    <rect x="474" y="80" width="92" height="22" class="m-chip" /><text class="m-area" x="520" y="96" text-anchor="middle">Maryland</text>
+    <text class="m-area" x="330" y="410" text-anchor="middle">West Virginia</text>
+
+    <!-- K Bar pin -->
+    <g transform="translate(372 228)">
+      <circle r="26" class="m-pin-halo" />
+      <path class="m-pin-body" d="M0 0 C -14 -16, -20 -24, -20 -34 A 20 20 0 1 1 20 -34 C 20 -24, 14 -16, 0 0Z" />
+      <rect x="-12" y="-46" width="24" height="24" rx="3" class="m-pin-sign" />
+      <text class="m-pin-k" x="0" y="-27.5" text-anchor="middle">K</text>
+    </g>
+    <g transform="translate(236 286)">
+      <rect x="0" y="-22" width="118" height="34" rx="4" class="m-tag" />
+      <text class="m-tag-t" x="59" y="-6" text-anchor="middle">K Bar</text>
+      <text class="m-tag-s" x="59" y="7" text-anchor="middle">1118 Virginia Ave</text>
+      <path class="m-tag-line" d="M118 -10 L 134 -40" />
+    </g>
+
+    <!-- compass -->
+    <g class="m-compass" transform="translate(538 420)">
+      <circle r="24" />
+      <path d="M0 -20 L6 0 L0 20 L-6 0Z" class="m-compass-n" />
+      <text x="0" y="-30" text-anchor="middle">N</text>
+    </g>
+
+    <text class="m-note" x="452" y="456" text-anchor="end">Illustration · not to scale</text>
+  </svg>
+</figure>
+
+<style>
+  .cmap {
+    margin: 0;
+    transform: rotate(-1deg);
+    filter: drop-shadow(8px 10px 0 rgb(36 33 30 / 0.14));
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .m-paper {
+    fill: var(--ivory);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .m-border {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+  .m-grid path {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .m-hills path {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+  .m-river {
+    fill: none;
+    stroke: #9cc3c7;
+    stroke-width: 22;
+    stroke-linecap: round;
+  }
+  .m-water {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: 15px;
+    fill: #3f6f74;
+  }
+  .m-hwy {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 5;
+    stroke-dasharray: 14 6;
+    opacity: 0.6;
+  }
+  .m-shield {
+    fill: #2f4f8a;
+    stroke: var(--ivory);
+    stroke-width: 2;
+  }
+  .m-shield-t {
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: 13px;
+    fill: #fff;
+  }
+  .m-town rect,
+  .m-town path {
+    fill: var(--ink-3);
+    opacity: 0.55;
+  }
+  .m-label,
+  .m-area {
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    fill: var(--ink-2);
+  }
+  .m-chip {
+    fill: var(--ivory);
+  }
+  .m-area {
+    font-size: 13px;
+    fill: var(--ink-3);
+  }
+  .m-road-casing {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 14;
+    stroke-linecap: round;
+  }
+  .m-road {
+    fill: none;
+    stroke: var(--mustard);
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+  .m-road-t {
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--ink);
+  }
+  .m-pin-halo {
+    fill: var(--red);
+    opacity: 0.16;
+  }
+  .m-pin-body {
+    fill: var(--red);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .m-pin-sign {
+    fill: #161413;
+  }
+  .m-pin-k {
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-size: 19px;
+    fill: #d7261e;
+    stroke: #fff;
+    stroke-width: 0.8;
+    paint-order: stroke;
+  }
+  .m-tag {
+    fill: var(--ink);
+  }
+  .m-tag-t {
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--ivory);
+  }
+  .m-tag-s {
+    font-family: var(--f-body);
+    font-size: 10px;
+    fill: rgb(255 251 242 / 0.8);
+  }
+  .m-tag-line {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .m-compass circle {
+    fill: var(--butter);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .m-compass-n {
+    fill: var(--red);
+  }
+  .m-compass text {
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: 14px;
+    fill: var(--ink);
+  }
+  .m-note {
+    font-family: var(--f-body);
+    font-size: 12px;
+    fill: var(--ink-3);
+  }
+</style>

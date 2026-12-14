@@ -88,6 +88,8 @@ export const seo = {
 /** Concept settings. */
 export const project = {
   /** Shows the "unofficial design concept" notice in the footer. Set false after the owner signs off. */
+  /** Discreet designer credit in the footer base line. */
+  credit: { label: 'Website by OneMalachite Studios', url: 'https://nagweeb.github.io/onemalachite-studios/' },
   isConcept: true,
   conceptNotice:
     'Unofficial design concept prepared for K Bar’s review. Not affiliated with or approved by the restaurant. Food photos are from K Bar’s DoorDash menu; the storefront and fried pickle photos are from Google Maps contributors.',

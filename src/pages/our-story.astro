@@ -1,18 +1,18 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import Stamp from '../components/Stamp.astro';
 import Doodle from '../components/Doodle.astro';
 import Icon from '../components/Icon.astro';
 import OrderCta from '../components/OrderCta.astro';
+import CumberlandMap from '../components/CumberlandMap.astro';
 import { photos } from '../config/photos';
 import { withBase } from '../lib/url';
-import { project } from '../config/restaurant';
+import { links, restaurant } from '../config/restaurant';
 
-const mug = photos['bacon-cheeseburger'];
-const pie = photos['chili-cup'];
-const stools = photos['storefront'];
+const front = photos['storefront'];
+const burger = photos['bacon-cheeseburger'];
+const chili = photos['chili-cup'];
 
 const values = [
   { doodle: 'cup' as const, title: 'Early mornings', body: 'Doors open at 8 on weekdays and 7 on Saturdays, with eggs, home fries, gravy and pancakes on the griddle.' },
@@ -26,13 +26,35 @@ const values = [
   title="Our Story | K Bar, Family-Owned Diner in Cumberland, MD"
   description="K Bar is a family-owned American diner on Virginia Avenue in Cumberland, Maryland, run by three generations of the same family."
 >
-  <PageHero
-    kicker="Our story"
-    title="Three generations.<br /><em>One neighborhood table.</em>"
-    doodle="fork-knife"
-  />
+  <header class="sh paper">
+    <div class="wrap sh__grid">
+      <div class="sh__text">
+        <p class="kicker text-red">Our story</p>
+        <h1 class="display sh__title">Three generations.<br class="sh__br" /> <em>One neighborhood table.</em></h1>
+        <p class="sh__loc">{restaurant.address.street} · Cumberland, Maryland</p>
+      </div>
+      <figure class="sh__photo">
+        <div class="sh__frame">
+          <Picture
+            src={front.src}
+            alt={front.alt}
+            formats={['avif', 'webp']}
+            widths={[560, 800, 1100, 1500]}
+            sizes="(max-width: 899px) 92vw, 46vw"
+            quality={82}
+            loading="eager"
+            fetchpriority="high"
+            style={front.focus ? `object-position:${front.focus}` : undefined}
+          />
+        </div>
+        <figcaption>K Bar on Virginia Avenue · Photo: {front.credit}</figcaption>
+        <Stamp class="sh__stamp" size={132} />
+      </figure>
+    </div>
+    <div class="checker" aria-hidden="true"></div>
+  </header>
 
-  <section class="section paper paper--ivory story-page" aria-label="About K Bar">
+  <section class="paper paper--ivory story-page" aria-label="About K Bar">
     <div class="wrap story-page__grid">
       <div class="story-page__text" data-reveal>
         <p class="story-page__drop">
@@ -46,7 +68,6 @@ const values = [
           Whether you’re stopping in for an early breakfast, grabbing a burger for lunch or picking up dinner for the
           family, there’s a place for you at K Bar.
         </p>
-        {project.isConcept && <p class="small muted">Proposed copy, written for the family’s review and approval.</p>}
         <div class="btn-row">
           <a class="btn" href={withBase('menu/')}>See the menu <Icon name="arrow" /></a>
           <a class="btn btn--cream" href={withBase('visit/')}>Plan a visit</a>
@@ -55,13 +76,12 @@ const values = [
 
       <div class="story-page__collage" data-reveal style="--d:1">
         <figure class="snap snap--1">
-          <Picture src={mug.src} alt={mug.alt} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 899px) 60vw, 26vw" loading="lazy" />
+          <Picture src={burger.src} alt={burger.alt} formats={['avif', 'webp']} widths={[480, 720, 1000, 1400]} sizes="(max-width: 899px) 80vw, 36vw" quality={82} loading="lazy" />
         </figure>
         <figure class="snap snap--2">
-          <Picture src={pie.src} alt={pie.alt} formats={['avif', 'webp']} widths={[400, 640]} sizes="(max-width: 899px) 50vw, 20vw" loading="lazy" />
+          <Picture src={chili.src} alt={chili.alt} formats={['avif', 'webp']} widths={[400, 600, 900, 1200]} sizes="(max-width: 899px) 60vw, 26vw" quality={82} loading="lazy" />
         </figure>
-        <Stamp class="story-page__stamp" size={160} />
-     </div>
+      </div>
     </div>
   </section>
 
@@ -84,10 +104,9 @@ const values = [
 
   <section class="section paper place" aria-labelledby="place-title">
     <div class="wrap place__grid">
-      <figure class="place__photo" data-reveal>
-        <Picture src={stools.src} alt={stools.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 899px) 100vw, 50vw" loading="lazy" />
-        <figcaption class="small muted">K Bar on Virginia Avenue. Photo by Leigh Oates via Google Maps</figcaption>
-      </figure>
+      <div class="place__map" data-reveal>
+        <CumberlandMap />
+      </div>
       <div class="place__text" data-reveal style="--d:1">
         <p class="kicker text-red">The neighborhood</p>
         <h2 id="place-title" class="display h2">Virginia Avenue, Cumberland</h2>
@@ -96,9 +115,12 @@ const values = [
           after a morning on the trail, or whenever the craving for a good burger hits.
         </p>
         <p class="place__loc">
-          <Doodle name="mountains" size={56} />
+          <Doodle name="mountains" size={44} />
           <span>Allegany County, Maryland<br /><span class="tnum">39.63° N · 78.77° W</span></span>
         </p>
+        <div class="btn-row">
+          <a class="btn" href={links.directions} target="_blank" rel="noopener"><Icon name="pin" /> Get directions</a>
+        </div>
       </div>
     </div>
   </section>
@@ -107,6 +129,98 @@ const values = [
 </Base>
 
 <style>
+  /* ---------- opening ---------- */
+  .sh {
+    position: relative;
+  }
+  .sh__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    padding-block: clamp(32px, 4.5vw, 64px) clamp(48px, 5.5vw, 80px);
+  }
+  .sh__text {
+    display: grid;
+    gap: 20px;
+  }
+  .sh__title {
+    font-size: clamp(36px, 3.9vw, 58px);
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+  @media (max-width: 899px) {
+    .sh__title {
+      font-size: clamp(34px, 8.4vw, 60px);
+    }
+  }
+  .sh__title em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .sh__loc {
+    font-family: var(--f-cond);
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .sh__photo {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+  .sh__frame {
+    background: var(--ivory);
+    padding: 12px;
+    border: 1px solid var(--line);
+    box-shadow: 8px 10px 0 rgb(36 33 30 / 0.14);
+    transform: rotate(1.2deg);
+  }
+  .sh__frame :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .sh__photo figcaption {
+    justify-self: end;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  :global(.sh__stamp) {
+    position: absolute;
+    left: -44px;
+    bottom: 8px;
+    transform: rotate(-10deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh__text > *,
+    .sh__photo {
+      animation: sh-rise 640ms var(--ease) both;
+    }
+    .sh__text > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+    .sh__text > :nth-child(3) {
+      animation-delay: 160ms;
+    }
+    .sh__photo {
+      animation-delay: 120ms;
+    }
+  }
+  @keyframes sh-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* ---------- story ---------- */
+  .story-page {
+    padding-block: clamp(56px, 7vw, 104px);
+  }
   .story-page__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -140,49 +254,39 @@ const values = [
   .story-page__text .btn-row {
     margin-top: 12px;
   }
+  /* Both photos are overhead plates shot wide, so they stay landscape to keep the whole plate in frame */
   .story-page__collage {
     position: relative;
-    min-height: 520px;
+    aspect-ratio: 1 / 0.86;
   }
   .snap {
     position: absolute;
+    margin: 0;
     background: var(--butter);
-    padding: 12px 12px 36px;
+    padding: 10px;
     box-shadow: 8px 10px 0 rgb(36 33 30 / 0.14);
     border: 1px solid var(--line);
   }
-  .snap :global(img),
-  .snap :global(picture) {
+  .snap :global(img) {
+    display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
   }
   .snap--1 {
-    width: 66%;
-    aspect-ratio: 4 / 5;
+    width: 78%;
     right: 0;
     top: 0;
-    transform: rotate(3deg);
+    transform: rotate(2deg);
   }
   .snap--2 {
-    width: 48%;
-    aspect-ratio: 1;
+    width: 54%;
     left: 0;
-    bottom: 24px;
-    transform: rotate(-5deg);
-  }
-  :global(.story-page__stamp) {
-    position: absolute;
-    left: 6%;
-    top: 4%;
-    transform: rotate(-10deg);
-  }
-  .story-page__caption {
-    position: absolute;
-    right: 0;
     bottom: 0;
+    transform: rotate(-4deg);
   }
 
+  /* ---------- values ---------- */
   .values__title {
     margin-bottom: 48px;
   }
@@ -190,7 +294,6 @@ const values = [
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 48px;
-    counter-reset: v;
   }
   .values__list li {
     display: grid;
@@ -206,22 +309,12 @@ const values = [
     color: rgb(255 244 220 / 0.86);
   }
 
+  /* ---------- neighborhood ---------- */
   .place__grid {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: clamp(40px, 6vw, 96px);
     align-items: center;
-  }
-  .place__photo {
-    display: grid;
-    gap: 8px;
-  }
-  .place__photo :global(img) {
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    width: 100%;
   }
   .place__text {
     display: grid;
@@ -244,24 +337,39 @@ const values = [
   }
 
   @media (max-width: 899px) {
+    .sh__grid,
     .story-page__grid,
     .place__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sh__grid {
+      gap: 32px;
+    }
+    .sh__photo {
+      max-width: 600px;
+      width: 100%;
+      justify-self: center;
+    }
+    :global(.sh__stamp) {
+      width: 96px !important;
+      height: 96px !important;
+      left: -8px;
+      bottom: auto;
+      top: -24px;
     }
     .story-page__collage {
-      min-height: 0;
-      aspect-ratio: 1;
-      max-width: 520px;
+      max-width: 560px;
       width: 100%;
       margin-inline: auto;
     }
-    :global(.story-page__stamp) {
-      width: 112px !important;
-      height: 112px !important;
-    }
     .values__list {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 32px;
+    }
+  }
+  @media (max-width: 599px) {
+    .sh__photo figcaption {
+      justify-self: start;
     }
   }
 </style>

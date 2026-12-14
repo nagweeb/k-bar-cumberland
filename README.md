@@ -35,7 +35,7 @@ npm run test:hours   # 17 checks for the opening-hours logic
 
 | What | File |
 |---|---|
-| Name, address, phone, links, ratings, FAQ, concept notice | `src/config/restaurant.ts` |
+| Name, address, phone, links, ratings, FAQ, concept notice, footer credit | `src/config/restaurant.ts` |
 | Weekly hours and holiday overrides | `src/config/hours.ts` |
 | Menu items, prices, the "listed on earlier menus" flag | `src/config/menu.ts` |
 | Photos, alt text, credits, gallery order and filters | `src/config/photos.ts` |
@@ -100,7 +100,7 @@ The workflow's environment variables control the build:
 
 **Removing the concept framing** after approval:
 
-- In `src/config/restaurant.ts`, set `project.isConcept = false`. This removes the concept notice and the "proposed copy" note on Our Story. Keep a short photo credit in the footer if the photo permissions require one.
+- In `src/config/restaurant.ts`, set `project.isConcept = false`. This removes the concept notice in the footer. The designer credit (`project.credit`) stays unless you remove it. Keep a short photo credit in the footer if the photo permissions require one.
 
 ## Quality checks run on this build
 

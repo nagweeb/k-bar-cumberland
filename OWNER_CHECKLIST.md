@@ -29,7 +29,7 @@ Please confirm or correct each item with the K Bar family before the site launch
 
 ## 4. Words written for the owners to approve
 
-- [ ] **Our Story page**: all the copy is proposed, and the page says so while the concept flag is on.
+- [ ] **Our Story page**: all the copy is proposed for the family to approve or correct. The neighborhood map is a simple not-to-scale illustration.
 - [ ] **"What hasn't changed" values**: Early mornings, Cooked the familiar way, A seat for everyone
 - [ ] **Home headline**: "Good food. Good people. Three generations."
 - [ ] **Review themes**: six paraphrased themes, such as fresh-cut fries and friendly service, summarised from public reviews. No reviews are quoted.
@@ -48,6 +48,7 @@ Please confirm or correct each item with the K Bar family before the site launch
 
 - [ ] **Logo.** The mark is traced from the red "K BAR" sign in the shop windows. If the owners have the original artwork, we will swap it in for an exact match.
 - [ ] **Colors.** Cherry red, cream and burgundy, with a checker pattern. Please approve.
+- [ ] **Footer credit.** "Website by OneMalachite Studios" appears in the footer (project.credit in estaurant.ts).
 - [ ] **Social accounts.** Is there an official Facebook or Instagram page? None are linked, because none were verified (`social` in `restaurant.ts`).
 
 ## 7. Launch settings
