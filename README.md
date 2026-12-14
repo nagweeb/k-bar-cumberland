@@ -1,6 +1,6 @@
 # K Bar · Cumberland, MD
 
-A five-page website concept for **K Bar**, the family-owned American diner at 1118 Virginia Avenue, Cumberland, Maryland. It was designed and built by OneMalachite Studios as an unofficial concept for the owners to review.
+A five-page website concept for **K Bar**, the family-owned American diner at 1118 Virginia Avenue, Cumberland, Maryland. It is an unofficial concept for the owners to review.
 
 > **Status: concept, not yet approved.** Search indexing is off (`noindex` on every page and `Disallow: /` in robots.txt), and the footer says the site is an unofficial design concept. Before going live, work through [OWNER_CHECKLIST.md](OWNER_CHECKLIST.md).
 
@@ -35,7 +35,7 @@ npm run test:hours   # 17 checks for the opening-hours logic
 
 | What | File |
 |---|---|
-| Name, address, phone, links, ratings, FAQ, footer credit, concept notice | `src/config/restaurant.ts` |
+| Name, address, phone, links, ratings, FAQ, concept notice | `src/config/restaurant.ts` |
 | Weekly hours and holiday overrides | `src/config/hours.ts` |
 | Menu items, prices, the "listed on earlier menus" flag | `src/config/menu.ts` |
 | Photos, alt text, credits, gallery order and filters | `src/config/photos.ts` |
@@ -56,19 +56,20 @@ The status line in the header ("Open now · Closes at 5 PM") always uses America
 
 Each item is one of two kinds:
 
-- **DoorDash items**, created with `dd(name, price, note?)`. These show the online ordering price.
-- **Historical items**, created with `h(name, note?)`. These are dishes from earlier K Bar menus. They have no price and are marked with a hollow circle. Each one has `available: true`; set it to `false` to hide a dish.
+- **DoorDash items**, created with `dd(name, price, note?)`. These show the online ordering price. The menu carries the full DoorDash store (64 items, December 2026).
+- **Historical items**, created with `h(name, note?)`. These are dishes from earlier K Bar menus that are not on DoorDash, such as breakfast and desserts (18 items). They have no price. A section made up only of these gets one "Call to confirm" tag; a single one inside a DoorDash section gets a hollow circle. Screen readers hear "(call to confirm)" on each. Each one has `available: true`; set it to `false` to hide a dish.
 
-DoorDash prices are labelled as online ordering prices, with the notice "Online ordering prices may differ from in-store prices." In-store prices are supported through `inStorePrice` on each item, but they stay hidden until you set `showInStorePrices = true`.
+DoorDash prices are labelled as online ordering prices in the legend at the top of the menu. In-store prices are supported through `inStorePrice` on each item, but they stay hidden until you set `showInStorePrices = true`. The 35¢ dressings and sauces are in `sauces`.
 
 ### Photos
 
-Every photo is representative stock from Unsplash (see [ASSET_CREDITS.md](ASSET_CREDITS.md)), and the site captions them that way. To use the restaurant's own photos:
+Every photo is K Bar's own: menu photos from its DoorDash store, plus the storefront and fried pickles from Google Maps contributors. Sources and permissions are in [ASSET_CREDITS.md](ASSET_CREDITS.md). To add or replace a photo:
 
-1. Drop the files into `src/assets/photos/`.
-2. Update the imports and the `alt` and `credit` fields in `src/config/photos.ts`.
+1. Drop the file into `src/assets/photos/` (2000px wide is plenty).
+2. Add the import and the `alt` and `credit` fields in `src/config/photos.ts`. Use `focus` (a CSS `object-position`) if the crop needs moving.
+3. Add it to `gallery` in the same file to show it in the gallery.
 
-`npm run photos` downloads the stock set again. It also rebuilds the hero burger cut-out.
+The logo and favicons are drawn in `src/components/Wordmark.astro` and `scripts/make-icons.mjs` (`node scripts/make-icons.mjs` regenerates the PNG icons).
 
 ### Social share image
 
@@ -99,8 +100,7 @@ The workflow's environment variables control the build:
 
 **Removing the concept framing** after approval:
 
-- In `src/config/restaurant.ts`, set `project.isConcept = false`. This removes the concept notice and the "proposed copy" note on Our Story.
-- Set `project.credit.show` as the owner prefers.
+- In `src/config/restaurant.ts`, set `project.isConcept = false`. This removes the concept notice and the "proposed copy" note on Our Story. Keep a short photo credit in the footer if the photo permissions require one.
 
 ## Quality checks run on this build
 

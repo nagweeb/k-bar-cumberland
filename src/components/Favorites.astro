@@ -9,44 +9,45 @@ import Doodle from './Doodle.astro';
 const favorites = [
   {
     name: 'Bacon Cheeseburger',
-    body: 'A classic quarter-pound burger with bacon and your choice of toppings.',
-    photo: 'burger-booth',
+    body: 'A quarter-pound burger with three slices of Kunzler bacon and your choice of toppings.',
+    photo: 'bacon-cheeseburger',
     price: '$11.85',
-    anchor: 'burgers-sandwiches',
+    anchor: 'burgers',
   },
   {
     name: 'Homemade Crab Cake & Fries',
-    body: 'A Maryland favorite served with fries.',
-    photo: 'crab-cakes',
+    body: 'A 4 oz crab cake from the same family recipe for over 50 years, on a pile of fresh-cut fries.',
+    photo: 'crab-cake-fries',
     price: '$16.90',
     anchor: 'chicken-seafood',
   },
   {
-    name: 'Chicken Tenders & Fries',
-    body: 'Crispy chicken tenders alongside fresh-cut fries.',
-    photo: 'chicken-tenders',
-    price: '$15.85',
-    anchor: 'chicken-seafood',
+    name: 'The Pile-Up',
+    body: 'House salad with ham, chicken or steak, fried onions and provolone, all piled on fresh-cut fries.',
+    photo: 'pile-up',
+    price: '$17.90',
+    anchor: 'salads-sides',
   },
   {
-    name: 'Club Sandwich',
-    body: 'Layers of turkey, ham, bacon, cheese, lettuce and tomato on toasted bread.',
-    photo: 'club-sandwich',
-    price: '$12.95',
-    anchor: 'burgers-sandwiches',
+    name: 'Homemade Chili',
+    body: 'Rich and hearty, by the cup, bowl, quart or gallon.',
+    photo: 'chili-cup',
+    price: '$5.85',
+    anchor: 'soups',
   },
   {
-    name: 'Fresh-Cut Fries',
-    body: 'A classic side available in several sizes.',
-    photo: 'fries-close',
-    price: 'From $3.20',
-    anchor: 'sides',
+    name: 'Fried Pickles',
+    body: 'Dill spears, battered and fried golden.',
+    photo: 'fried-pickles',
+    price: '$7.75',
+    anchor: 'appetizers',
   },
   {
-    name: 'Breakfast Pancakes',
-    body: 'Traditional diner-style pancakes.',
-    photo: 'pancakes-syrup',
-    anchor: 'breakfast',
+    name: 'Tuna Melt',
+    body: 'Tuna salad and melted cheese on toasted bread.',
+    photo: 'tuna-melt',
+    price: '$8.90',
+    anchor: 'sandwiches',
   },
 ];
 ---
@@ -104,7 +105,7 @@ const favorites = [
     </ol>
     <p class="favs__note small muted">
       <Doodle name="fork-knife" size={20} />
-      Prices shown are DoorDash ordering prices and may differ in the restaurant. Photos are representative.
+      Prices shown are DoorDash ordering prices and may differ in the restaurant.
     </p>
   </div>
 </section>

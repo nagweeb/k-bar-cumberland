@@ -10,7 +10,7 @@ interface Props {
   title?: string;
 }
 const { title = 'Hungry already?' } = Astro.props;
-const plate = photos['fries-basket'];
+const plate = photos['wing-dings'];
 ---
 
 <section class="order on-burgundy" aria-labelledby="order-title">
@@ -37,7 +37,7 @@ const plate = photos['fries-basket'];
         <Picture src={plate.src} alt={plate.alt} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 899px) 80vw, 36vw" loading="lazy" />
       </div>
       <span class="order__tag">
-        Fresh-cut<br />fries
+        Mild or<br />spicy wings
         <Doodle name="arrow-curl" size={44} />
       </span>
     </div>

@@ -1,34 +1,29 @@
 /**
- * Photography registry. Demo images are representative Unsplash photos (see ASSET_CREDITS.md),
- * not pictures of K Bar's own food or dining room.
- *
- * To use the restaurant's own photos: drop the files into src/assets/photos/ with the same
- * names (or add new keys here), then update `alt` and set `credit` to the photographer.
+ * Photography registry. Every photo here shows K Bar's own food or building.
+ * Sources are listed in ASSET_CREDITS.md:
+ *   - menu photos from K Bar's DoorDash store
+ *   - the storefront and the fried pickles from Google Maps contributors
+ * Get the owner's OK (and the contributors', for Google Maps photos) before launch.
  */
 import type { ImageMetadata } from 'astro';
 
-import burgerCutout from '../assets/photos/burger-cutout.png';
-import burgerStudio from '../assets/photos/burger-studio.jpg';
-import burgerFries from '../assets/photos/burger-fries.jpg';
-import burgerBooth from '../assets/photos/burger-booth.jpg';
-import friesBasket from '../assets/photos/fries-basket.jpg';
-import friesClose from '../assets/photos/fries-close.jpg';
-import pancakesSyrup from '../assets/photos/pancakes-syrup.jpg';
-import pancakesStack from '../assets/photos/pancakes-stack.jpg';
-import breakfastHomeFries from '../assets/photos/breakfast-home-fries.jpg';
-import breakfastEggsBacon from '../assets/photos/breakfast-eggs-bacon.jpg';
-import chickenTenders from '../assets/photos/chicken-tenders.jpg';
-import clubSandwich from '../assets/photos/club-sandwich.jpg';
-import crabCakes from '../assets/photos/crab-cakes.jpg';
-import fishBasket from '../assets/photos/fish-basket.jpg';
-import fishFries from '../assets/photos/fish-fries.jpg';
-import cherryPie from '../assets/photos/cherry-pie.jpg';
-import berryPie from '../assets/photos/berry-pie.jpg';
-import coffeeRedMug from '../assets/photos/coffee-red-mug.jpg';
-import coffeeWhiteMug from '../assets/photos/coffee-white-mug.jpg';
-import dinerBooth from '../assets/photos/diner-booth.jpg';
-import dinerStools from '../assets/photos/diner-stools.jpg';
-import dinerNeonBooth from '../assets/photos/diner-neon-booth.jpg';
+import storefront from '../assets/photos/storefront.jpg';
+import friedPickles from '../assets/photos/fried-pickles.jpg';
+import baconSwissMushroom from '../assets/photos/bacon-swiss-mushroom.jpg';
+import baconCheeseburger from '../assets/photos/bacon-cheeseburger.jpg';
+import hamburger from '../assets/photos/hamburger.jpg';
+import crabCakeFries from '../assets/photos/crab-cake-fries.jpg';
+import chefSalad from '../assets/photos/chef-salad.jpg';
+import houseSalad from '../assets/photos/house-salad.jpg';
+import pileUp from '../assets/photos/pile-up.jpg';
+import wingDings from '../assets/photos/wing-dings.jpg';
+import tunaMelt from '../assets/photos/tuna-melt.jpg';
+import chiliCup from '../assets/photos/chili-cup.jpg';
+import vegetableSoup from '../assets/photos/vegetable-soup.jpg';
+import potatoSoup from '../assets/photos/potato-soup.jpg';
+import macSalad from '../assets/photos/mac-salad.jpg';
+import potatoSalad from '../assets/photos/potato-salad.jpg';
+import appleSauce from '../assets/photos/apple-sauce.jpg';
 
 export type Photo = {
   src: ImageMetadata;
@@ -38,57 +33,54 @@ export type Photo = {
   focus?: string;
 };
 
-const u = (name: string) => `${name} on Unsplash`;
+const DD = 'K Bar menu photo via DoorDash';
 
 export const photos: Record<string, Photo> = {
-  'burger-cutout': { src: burgerCutout, alt: 'Bacon cheeseburger with melted cheese, lettuce, tomato and pickles on a sesame bun', credit: u('David Foodphototasty') },
-  'burger-studio': { src: burgerStudio, alt: 'Bacon cheeseburger on a sesame bun', credit: u('David Foodphototasty') },
-  'burger-fries': { src: burgerFries, alt: 'Double cheeseburger served with a heap of golden fries', credit: u('Emanuel Ekström'), focus: '50% 40%' },
-  'burger-booth': { src: burgerBooth, alt: 'Bacon cheeseburger and fries on a plate at a booth table', credit: u('Aleisha Kalina'), focus: '70% 50%' },
-  'fries-basket': { src: friesBasket, alt: 'Golden fries standing tall in a wire basket', credit: u('Mitchell Luo') },
-  'fries-close': { src: friesClose, alt: 'Close view of a basket of golden fries', credit: u('lap lap') },
-  'pancakes-syrup': { src: pancakesSyrup, alt: 'Syrup pouring over a stack of pancakes with butter', credit: u('Luke Tokaryk') },
-  'pancakes-stack': { src: pancakesStack, alt: 'Tall stack of pancakes with syrup drizzling down', credit: u('Leighann Blackwood') },
-  'breakfast-home-fries': { src: breakfastHomeFries, alt: 'Breakfast plate of eggs, bacon, home fries and toast', credit: u('Luke Tokaryk') },
-  'breakfast-eggs-bacon': { src: breakfastEggsBacon, alt: 'Three sunny-side eggs with bacon, hash browns and toast', credit: u('Snappr') },
-  'chicken-tenders': { src: chickenTenders, alt: 'Basket of crispy chicken tenders and fries with dipping sauces', credit: u('Lee Milo') },
-  'club-sandwich': { src: clubSandwich, alt: 'Club sandwich quarters and fries in a metal basket', credit: u('Alberto Gasco') },
-  'crab-cakes': { src: crabCakes, alt: 'Two golden fried cakes on a plate', credit: u('Carlos Perales'), focus: '50% 72%' },
-  'fish-basket': { src: fishBasket, alt: 'Fried fish and fries in a red and white checkered basket', credit: u('Davey Gravy') },
-  'fish-fries': { src: fishFries, alt: 'Fried fish fillet with fries on a paper plate', credit: u('Meelan Bawjee') },
-  'cherry-pie': { src: cherryPie, alt: 'Slice of cherry pie with a lattice crust', credit: u('Diliara Garifullina') },
-  'berry-pie': { src: berryPie, alt: 'Slice of berry pie on a white plate with a fork', credit: u('Oli Bekh') },
-  'coffee-red-mug': { src: coffeeRedMug, alt: 'Red coffee mug on a saucer resting on a diner menu', credit: u('T (@tanyabarrow)') },
-  'coffee-white-mug': { src: coffeeWhiteMug, alt: 'White diner mug of black coffee on an open menu', credit: u('Leo_Visions') },
-  'diner-booth': { src: dinerBooth, alt: 'Classic diner booths and counter with framed pictures', credit: u('Aaron Simpson') },
-  'diner-stools': { src: dinerStools, alt: 'Row of chrome diner stools against a red tiled counter', credit: u('T (@tanyabarrow)') },
-  'diner-neon-booth': { src: dinerNeonBooth, alt: 'Red diner booth and table in warm light', credit: u('Angel Maldonado') },
+  storefront: { src: storefront, alt: 'The K Bar & Lunch storefront on Virginia Avenue, with red K Bar signs in both windows', credit: 'Leigh Oates via Google Maps', focus: '50% 40%' },
+  'fried-pickles': { src: friedPickles, alt: 'Fried pickle spears with a cup of dipping sauce, packed in foil to go', credit: 'Customer photo via Google Maps' },
+  'bacon-swiss-mushroom': { src: baconSwissMushroom, alt: 'Bacon Swiss mushroom burger on a cream diner plate', credit: DD, focus: '50% 50%' },
+  'bacon-cheeseburger': { src: baconCheeseburger, alt: 'Bacon cheeseburger served open with lettuce, tomato and pickles', credit: DD, focus: '55% 50%' },
+  hamburger: { src: hamburger, alt: 'Hamburger with lettuce and tomato on a diner plate', credit: DD },
+  'crab-cake-fries': { src: crabCakeFries, alt: 'Homemade crab cake on a platter of fresh-cut fries', credit: DD },
+  'chef-salad': { src: chefSalad, alt: 'Chef salad topped with chicken, cheese and hard-boiled egg', credit: DD },
+  'house-salad': { src: houseSalad, alt: 'House salad with tomato, cucumber, radish, carrot and purple cabbage', credit: DD },
+  'pile-up': { src: pileUp, alt: 'The Pile-Up: salad, chicken and provolone piled on fresh-cut fries', credit: DD },
+  'wing-dings': { src: wingDings, alt: 'Plate of fried wing dings', credit: DD },
+  'tuna-melt': { src: tunaMelt, alt: 'Tuna melt on grilled bread, cut corner to corner', credit: DD },
+  'chili-cup': { src: chiliCup, alt: 'Cup of homemade chili with saltine crackers', credit: DD },
+  'vegetable-soup': { src: vegetableSoup, alt: 'Cup of homemade vegetable soup with saltine crackers', credit: DD },
+  'potato-soup': { src: potatoSoup, alt: 'Cup of creamy potato soup with saltine crackers', credit: DD },
+  'mac-salad': { src: macSalad, alt: 'Bowl of macaroni salad', credit: DD },
+  'potato-salad': { src: potatoSalad, alt: 'Bowl of potato salad', credit: DD },
+  'apple-sauce': { src: appleSauce, alt: 'Bowl of apple sauce', credit: DD },
 };
 
-export type GalleryFilter = 'breakfast' | 'burgers' | 'comfort' | 'desserts';
+export type GalleryFilter = 'burgers' | 'plates' | 'soups-sides' | 'place';
 
 export const galleryFilters: { id: 'all' | GalleryFilter; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'breakfast', label: 'Breakfast' },
   { id: 'burgers', label: 'Burgers' },
-  { id: 'comfort', label: 'Comfort Food' },
-  { id: 'desserts', label: 'Desserts' },
+  { id: 'plates', label: 'Plates & Salads' },
+  { id: 'soups-sides', label: 'Soups & Sides' },
+  { id: 'place', label: 'The Place' },
 ];
 
-/** Gallery order and captions. Captions describe the dish, never claim it is K Bar's plate. */
+/** Gallery order and captions. */
 export const gallery: { photo: string; category: GalleryFilter; caption: string }[] = [
-  { photo: 'burger-fries', category: 'burgers', caption: 'Cheeseburger & fries' },
-  { photo: 'pancakes-syrup', category: 'breakfast', caption: 'Pancakes & syrup' },
-  { photo: 'fish-basket', category: 'comfort', caption: 'Fish & fries' },
-  { photo: 'breakfast-home-fries', category: 'breakfast', caption: 'Eggs, home fries & toast' },
-  { photo: 'cherry-pie', category: 'desserts', caption: 'Pie by the slice' },
-  { photo: 'chicken-tenders', category: 'comfort', caption: 'Chicken tenders' },
-  { photo: 'burger-booth', category: 'burgers', caption: 'Bacon cheeseburger' },
-  { photo: 'club-sandwich', category: 'comfort', caption: 'Club sandwich' },
-  { photo: 'coffee-red-mug', category: 'breakfast', caption: 'Morning coffee' },
-  { photo: 'fries-basket', category: 'burgers', caption: 'Fresh-cut fries' },
-  { photo: 'crab-cakes', category: 'comfort', caption: 'Crab cakes' },
-  { photo: 'berry-pie', category: 'desserts', caption: 'Homemade pie' },
-  { photo: 'breakfast-eggs-bacon', category: 'breakfast', caption: 'Eggs & bacon' },
-  { photo: 'fish-fries', category: 'comfort', caption: 'Fried fish platter' },
+  { photo: 'bacon-swiss-mushroom', category: 'burgers', caption: 'Bacon Swiss mushroom burger' },
+  { photo: 'crab-cake-fries', category: 'plates', caption: 'Homemade crab cake & fries' },
+  { photo: 'storefront', category: 'place', caption: '1118 Virginia Avenue' },
+  { photo: 'chili-cup', category: 'soups-sides', caption: 'Homemade chili' },
+  { photo: 'bacon-cheeseburger', category: 'burgers', caption: 'Bacon cheeseburger' },
+  { photo: 'pile-up', category: 'plates', caption: 'The Pile-Up' },
+  { photo: 'tuna-melt', category: 'plates', caption: 'Tuna melt' },
+  { photo: 'vegetable-soup', category: 'soups-sides', caption: 'Vegetable soup' },
+  { photo: 'chef-salad', category: 'plates', caption: 'Chef salad' },
+  { photo: 'fried-pickles', category: 'plates', caption: 'Fried pickles' },
+  { photo: 'hamburger', category: 'burgers', caption: 'Hamburger' },
+  { photo: 'wing-dings', category: 'plates', caption: 'Wing dings' },
+  { photo: 'potato-soup', category: 'soups-sides', caption: 'Potato soup' },
+  { photo: 'house-salad', category: 'plates', caption: 'House salad' },
+  { photo: 'mac-salad', category: 'soups-sides', caption: 'Macaroni salad' },
+  { photo: 'potato-salad', category: 'soups-sides', caption: 'Potato salad' },
 ];

@@ -85,20 +85,13 @@ export const seo = {
   indexing: process.env.INDEXABLE === 'true',
 };
 
-/** Demonstration / agency settings. */
+/** Concept settings. */
 export const project = {
   /** Shows the "unofficial design concept" notice in the footer. Set false after the owner signs off. */
   isConcept: true,
   conceptNotice:
-    'Unofficial design concept by OneMalachite Studios, prepared for K Bar’s review. Not yet affiliated with or approved by the restaurant. Photography is representative stock imagery.',
-  /** Footer credit. Set `show: false` if the owner would rather not display it. */
-  credit: {
-    show: true,
-    label: 'Website by OneMalachite Studios',
-    url: 'https://nagweeb.github.io/onemalachite-studios/',
-  },
+    'Unofficial design concept prepared for K Bar’s review. Not affiliated with or approved by the restaurant. Food photos are from K Bar’s DoorDash menu; the storefront and fried pickle photos are from Google Maps contributors.',
 };
-
 export const nav = [
   { label: 'Home', href: '' },
   { label: 'Menu', href: 'menu/' },

@@ -10,8 +10,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "test:hours": "node scripts/test-hours.ts",
-    "photos": "node scripts/fetch-photos.mjs"
+    "test:hours": "node scripts/test-hours.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

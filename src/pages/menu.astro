@@ -1,15 +1,19 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Doodle from '../components/Doodle.astro';
-import { menu, priceNotice, showInStorePrices } from '../config/menu';
+import { menu, priceNotice, sauces, showInStorePrices } from '../config/menu';
 import { photos } from '../config/photos';
 import { links, restaurant } from '../config/restaurant';
 
 const categories = menu
-  .map((c) => ({ ...c, items: c.items.filter((i) => i.available) }))
+  .map((c) => {
+    const items = c.items.filter((i) => i.available);
+    // A section where nothing is on DoorDash gets one "call to confirm" tag instead of a mark on every line
+    const allHistorical = items.length > 0 && items.every((i) => i.source === 'historical');
+    return { ...c, items, allHistorical };
+  })
   .filter((c) => c.items.length > 0);
 const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'historical'));
 ---
@@ -17,19 +21,26 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
 <Base
   path="menu/"
   title="Menu | K Bar, American Diner in Cumberland, MD"
-  description="The K Bar menu: breakfast, burgers and sandwiches, chicken and seafood, homemade crab cakes, fresh-cut fries, kids meals and homemade pie in Cumberland, Maryland."
+  description="The K Bar menu: quarter-pound burgers, sandwiches and subs, homemade crab cakes, fried chicken and seafood, homemade soups, salads, fresh-cut fries and kids meals in Cumberland, Maryland."
 >
-  <PageHero
-    kicker="Breakfast · Lunch · Early dinner"
-    title="The <em>K Bar</em> menu"
-    lede="Breakfast plates, burgers, fried chicken and seafood, fresh-cut fries and homemade pie. Order online for pickup or delivery, or call ahead."
-    doodle="burger"
-  >
-    <div class="btn-row no-print">
-      <a class="btn" href={links.doordash} target="_blank" rel="noopener"><Icon name="bag" /> Order on DoorDash</a>
-      <a class="btn btn--cream" href={restaurant.phoneHref}><Icon name="phone" /> Call {restaurant.phoneDisplay}</a>
+  <header class="menu-hero paper">
+    <div class="wrap menu-hero__inner">
+      <div class="menu-hero__title">
+        <p class="kicker text-red">Breakfast · Lunch · Early dinner</p>
+        <h1 class="display menu-hero__h1">
+          The <em>K Bar</em> <span class="menu-hero__last">menu<Doodle name="burger" size={56} class="menu-hero__doodle" /></span>
+        </h1>
+      </div>
+      <div class="menu-hero__side">
+        <p class="menu-hero__lede">Burgers, subs, crab cakes, fried seafood, homemade soups and fresh-cut fries. Order online or call ahead.</p>
+        <div class="btn-row no-print">
+          <a class="btn btn--sm" href={links.doordash} target="_blank" rel="noopener"><Icon name="bag" size={16} /> Order online</a>
+          <a class="btn btn--sm btn--cream" href={restaurant.phoneHref}><Icon name="phone" size={16} /> {restaurant.phoneDisplay}</a>
+        </div>
+      </div>
     </div>
-  </PageHero>
+    <div class="checker" aria-hidden="true"></div>
+  </header>
 
   <div class="menu-tools no-print" data-menu-tools>
     <div class="wrap menu-tools__inner">
@@ -59,19 +70,16 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
 
   <section class="menu-page paper" aria-label="Full menu">
     <div class="wrap">
-      <div class="notice" role="note">
-        <p class="notice__main"><strong>Prices.</strong> {priceNotice}</p>
-        <ul class="notice__legend">
-          <li><span class="legend-price tnum">$11.85</span> DoorDash ordering price</li>
-          {
-            hasHistorical && (
-              <li>
-                <span class="legend-mark" aria-hidden="true" /> Listed on earlier K Bar menus. Call to check today
-              </li>
-            )
-          }
-        </ul>
-      </div>
+      <ul class="legend" role="note" aria-label="How to read this menu">
+        <li><span class="legend-price tnum">$8.60</span> DoorDash ordering price. {priceNotice}</li>
+        {
+          hasHistorical && (
+            <li>
+              <span class="legend-mark" aria-hidden="true" /> From earlier K Bar menus, not on DoorDash. Call to confirm.
+            </li>
+          )
+        }
+      </ul>
 
       <p class="search-status" aria-live="polite" data-search-status></p>
 
@@ -95,7 +103,14 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
                     <h2 id={`${c.id}-title`} class="display cat__title">
                       {c.title}
                     </h2>
-                    <p class="cat__blurb">{c.blurb}</p>
+                    <p class="cat__blurb">
+                      {c.allHistorical && (
+                        <span class="cat__tag">
+                          <span class="legend-mark" aria-hidden="true" /> Call to confirm
+                        </span>
+                      )}
+                      {c.blurb}
+                    </p>
                   </div>
                 </header>
                 <div class="cat__body">
@@ -109,11 +124,14 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
                         <div class="item__line">
                           <h3 class="item__name">
                             {item.name}
-                            {item.source === 'historical' && (
-                              <span class="item__mark" title="Listed on earlier menus. Call to confirm">
-                                <span class="sr-only">(from earlier menus, call to confirm)</span>
-                              </span>
-                            )}
+                            {item.source === 'historical' &&
+                              (c.allHistorical ? (
+                                <span class="sr-only"> (call to confirm)</span>
+                              ) : (
+                                <span class="item__mark" title="From earlier menus. Call to confirm">
+                                  <span class="sr-only">(call to confirm)</span>
+                                </span>
+                              ))}
                           </h3>
                           {(item.doordashPrice || (showInStorePrices && item.inStorePrice)) && (
                             <>
@@ -132,10 +150,16 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
                   {p && (
                     <figure class="cat__photo">
                       <Picture src={p.src} alt={p.alt} formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(max-width: 899px) 90vw, 30vw" loading="lazy" />
-                      <figcaption>Representative photo</figcaption>
                     </figure>
                   )}
                 </div>
+                {c.id === 'salads-sides' && (
+                  <p class="sauces" data-sauces>
+                    <strong>Dressings &amp; sauces</strong>
+                    <span>{sauces.items.join(' · ')}</span>
+                    <span class="item__price tnum">{sauces.price} each</span>
+                  </p>
+                )}
                 <div class="cat__foot no-print">
                   <a class="btn btn--sm" href={links.doordash} target="_blank" rel="noopener">
                     <Icon name="bag" size={16} /> Order {c.title.toLowerCase()} on DoorDash
@@ -259,6 +283,9 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     color: var(--ink-3);
     pointer-events: none;
   }
+  .search__clear[hidden] {
+    display: none;
+  }
   .search__clear {
     position: absolute;
     right: 0;
@@ -290,35 +317,99 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
 
   /* ---------- page ---------- */
   .menu-page {
-    padding-block: 48px 96px;
+    padding-block: 28px 96px;
   }
-  .notice {
+
+  /* ---------- compact intro ---------- */
+  .menu-hero {
+    position: relative;
+    padding-block: clamp(28px, 4vw, 44px) clamp(36px, 4.5vw, 52px);
+  }
+  .menu-hero .checker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+  .menu-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 16px 48px;
+  }
+  .menu-hero__title {
+    display: grid;
+    gap: 8px;
+  }
+  .menu-hero__h1 {
+    font-size: clamp(36px, 4.4vw, 64px);
+  }
+  .menu-hero__last {
+    white-space: nowrap;
+  }
+  .menu-hero__h1 em {
+    font-style: normal;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  :global(.menu-hero__doodle) {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 0.15em;
+    color: var(--red);
+    transform: rotate(-8deg) translateY(-0.08em);
+  }
+  .menu-hero__side {
+    display: grid;
+    gap: 16px;
+    color: var(--ink-2);
+    max-width: 34em;
+  }
+  @media (max-width: 799px) {
+    .menu-hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .menu-hero__lede {
+      display: none;
+    }
+    .menu-hero__side .btn-row {
+      flex-wrap: nowrap;
+      gap: 12px;
+    }
+    .menu-hero__side .btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding-inline: 10px;
+    }
+  }
+  @media (max-width: 379px) {
+    .menu-hero__side .btn-row {
+      flex-wrap: wrap;
+    }
+    .menu-hero__side .btn {
+      flex-basis: 100%;
+    }
+    :global(.menu-hero__doodle) {
+      width: 40px !important;
+      height: 40px !important;
+    }
+  }
+  .legend {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px 32px;
-    padding: 16px 20px;
-    margin-bottom: 32px;
-    border: 2px dashed var(--red);
-    border-radius: var(--radius);
-    background: var(--ivory);
-    font-size: 15px;
-  }
-  .notice__main {
-    max-width: 44em;
-  }
-  .notice__legend {
-    display: grid;
-    gap: 6px;
-    color: var(--ink-2);
+    gap: 6px 28px;
+    margin-bottom: 24px;
     font-size: 14px;
+    color: var(--ink-2);
   }
-  .notice__legend li {
+  .legend li {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: baseline;
+    gap: 8px;
   }
-  .legend-price {
+  .legend .legend-mark {
+    align-self: center;
+  }  .legend-price {
     font-family: var(--f-display);
     font-weight: 800;
     color: var(--red);
@@ -351,7 +442,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     outline: 2px solid var(--ink);
     outline-offset: 6px;
     border-radius: 2px;
-    padding: clamp(24px, 4vw, 56px);
+    padding: clamp(20px, 3vw, 40px) clamp(20px, 4vw, 56px) clamp(24px, 4vw, 56px);
     margin: 8px;
   }
   .sheet__head {
@@ -360,8 +451,8 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     justify-content: center;
     align-items: center;
     gap: 12px;
-    padding-bottom: 24px;
-    margin-bottom: 8px;
+    padding-bottom: 16px;
+    margin-bottom: 0;
     border-bottom: 2px solid var(--ink);
     font-family: var(--f-cond);
     font-size: 14px;
@@ -370,7 +461,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     color: var(--red);
   }
   .cat {
-    padding-block: clamp(32px, 4vw, 48px);
+    padding-block: clamp(28px, 3.5vw, 44px);
     border-bottom: 2px dotted var(--line-strong);
     scroll-margin-top: calc(var(--header-h) + 80px);
   }
@@ -395,6 +486,54 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     color: var(--ink-3);
     font-size: 15px;
     margin-top: 6px;
+  }
+  .cat__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 10px;
+    padding: 2px 10px;
+    border: 1.5px solid var(--red);
+    border-radius: 999px;
+    font-family: var(--f-cond);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .sauces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .sauces strong {
+    font-family: var(--f-cond);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .sauces .item__price {
+    font-size: 16px;
+  }
+  /* While searching, show only the matching lines */
+  .sheet.is-searching .cat__photo,
+  .sheet.is-searching .cat__foot,
+  .sheet.is-searching .sauces {
+    display: none;
+  }
+  .sheet.is-searching .cat--photo .cat__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet.is-searching .cat {
+    padding-block: 20px;
   }
   .cat__body {
     display: grid;
@@ -458,8 +597,10 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
   }
   .item__note {
     font-size: 15px;
+    line-height: 1.45;
     color: var(--ink-3);
     margin-top: 2px;
+    padding-right: 72px;
   }
   .item.is-hit .item__name {
     background: linear-gradient(transparent 60%, rgb(233 174 57 / 0.55) 60%);
@@ -467,7 +608,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
   .cat__photo {
     position: relative;
     background: var(--butter);
-    padding: 10px 10px 32px;
+    padding: 10px;
     border: 1px solid var(--line);
     box-shadow: 6px 6px 0 rgb(36 33 30 / 0.12);
     transform: rotate(1.2deg);
@@ -479,13 +620,6 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     aspect-ratio: 4 / 3;
     object-fit: cover;
     width: 100%;
-  }
-  .cat__photo figcaption {
-    position: absolute;
-    left: 12px;
-    bottom: 8px;
-    font-size: 12px;
-    color: var(--ink-3);
   }
   .cat__foot {
     margin-top: 24px;
@@ -545,6 +679,19 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     .items {
       columns: 1;
     }
+    .sheet__head {
+      display: none;
+    }
+    :global(.cat__doodle) {
+      display: none;
+    }
+    .cat__head {
+      margin-bottom: 16px;
+    }
+    .legend {
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
     .sheet {
       margin: 6px 0;
       padding: 20px 16px;
@@ -590,9 +737,6 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     .cat--photo .items {
       columns: 2;
     }
-    .notice {
-      border-style: solid;
-    }
     .diet {
       border-width: 1px;
     }
@@ -604,6 +748,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
   const clear = document.querySelector<HTMLButtonElement>('[data-search-clear]');
   const status = document.querySelector<HTMLElement>('[data-search-status]');
   const empty = document.querySelector<HTMLElement>('[data-search-empty]');
+  const sheet = document.querySelector<HTMLElement>('.sheet');
   const cats = [...document.querySelectorAll<HTMLElement>('[data-cat]')];
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-cat-link]')];
 
@@ -622,6 +767,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
       total += n;
     }
     if (clear) clear.hidden = !q;
+    sheet?.classList.toggle('is-searching', !!q);
     if (empty) empty.hidden = !(q && total === 0);
     if (status) status.textContent = q ? (total ? `${total} ${total === 1 ? 'item' : 'items'} matching “${q}”` : '') : '';
   }
@@ -653,6 +799,20 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     { rootMargin: '-35% 0px -60% 0px' },
   );
   cats.forEach((c) => io.observe(c));
+
+  // A short last section never reaches the trigger band, so light it up once the page bottoms out
+  const markLast = () => {
+    if (innerHeight + scrollY < document.documentElement.scrollHeight - 300) return;
+    const last = [...cats].reverse().find((c) => !c.hidden && c.getBoundingClientRect().top < innerHeight);
+    const a = last && byId.get(last.id);
+    if (!a || a.classList.contains('is-active')) return;
+    const lastRect = last.getBoundingClientRect();
+    if (lastRect.top > innerHeight * 0.65) return;
+    links.forEach((l) => l.classList.remove('is-active'));
+    a.classList.add('is-active');
+  };
+  addEventListener('scroll', markLast, { passive: true });
+  addEventListener('hashchange', () => setTimeout(markLast, 600));
 
   // Clicking a category while a search is active resets the search so the section exists
   links.forEach((a) =>

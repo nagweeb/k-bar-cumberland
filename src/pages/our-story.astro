@@ -10,9 +10,9 @@ import { photos } from '../config/photos';
 import { withBase } from '../lib/url';
 import { project } from '../config/restaurant';
 
-const mug = photos['coffee-white-mug'];
-const pie = photos['cherry-pie'];
-const stools = photos['diner-stools'];
+const mug = photos['bacon-cheeseburger'];
+const pie = photos['chili-cup'];
+const stools = photos['storefront'];
 
 const values = [
   { doodle: 'cup' as const, title: 'Early mornings', body: 'Doors open at 8 on weekdays and 7 on Saturdays, with eggs, home fries, gravy and pancakes on the griddle.' },
@@ -61,8 +61,7 @@ const values = [
           <Picture src={pie.src} alt={pie.alt} formats={['avif', 'webp']} widths={[400, 640]} sizes="(max-width: 899px) 50vw, 20vw" loading="lazy" />
         </figure>
         <Stamp class="story-page__stamp" size={160} />
-        <p class="story-page__caption small muted">Representative photography</p>
-      </div>
+     </div>
     </div>
   </section>
 
@@ -87,7 +86,7 @@ const values = [
     <div class="wrap place__grid">
       <figure class="place__photo" data-reveal>
         <Picture src={stools.src} alt={stools.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 899px) 100vw, 50vw" loading="lazy" />
-        <figcaption class="small muted">Representative diner photography, not K Bar’s dining room</figcaption>
+        <figcaption class="small muted">K Bar on Virginia Avenue. Photo by Leigh Oates via Google Maps</figcaption>
       </figure>
       <div class="place__text" data-reveal style="--d:1">
         <p class="kicker text-red">The neighborhood</p>

@@ -19,9 +19,8 @@ Please confirm or correct each item with the K Bar family before the site launch
 
 ## 3. Menu (`src/config/menu.ts`)
 
-- [ ] **Historical dishes.** 59 dishes from earlier K Bar menus are listed. They have no prices and are marked with a hollow circle and "call to check today". Please mark each one as still served or not (`available: false` hides it). Add any dishes that are missing.
-- [ ] **Four extra appetizers** were added from older listings: Cheese Sticks, Onion Rings, Fried Mushrooms and Fried Zucchini.
-- [ ] **DoorDash prices.** Eight items show their DoorDash price, labelled as an online ordering price. These were checked against the live DoorDash store in December 2026, and the store's own prices change.
+- [ ] **DoorDash menu.** The menu now carries all 64 items from the DoorDash store, with their DoorDash prices labelled as online ordering prices. They were copied from the live store in December 2026, and the store's own prices change.
+- [ ] **Historical dishes.** 18 dishes from earlier K Bar menus that are not on DoorDash are listed without prices: the breakfast and dessert sections, plus a BLT and a crab cake sandwich. They are marked "Call to confirm". Please mark each one as still served or not (`available: false` hides it). Add any dishes that are missing.
 - [ ] **In-store prices.** Should we show them? If yes, provide a current price list. The site supports them (`inStorePrice` plus `showInStorePrices = true`).
 - [ ] **Item descriptions** are short and generic, written so they don't invent anything. They include no ingredients beyond what DoorDash shows. Corrections are welcome.
 - [ ] **Allergens and dietary options.** The site only says "please ask". If the kitchen wants to state anything specific (for example, the fryer is shared), provide the exact wording.
@@ -40,17 +39,16 @@ Please confirm or correct each item with the K Bar family before the site launch
 
 ## 5. Photos (`src/config/photos.ts`)
 
-- [ ] **All photos are stock**, captioned as representative. Real photos of K Bar's food, counter, booths and storefront would improve the site more than anything else.
-  - The most important ones to replace are the hero burger and the six favorites.
-  - Phone photos taken in good daylight are fine.
-- [ ] **Interior look.** Sources disagree about the décor: one describes a classic diner, another a plain bar-and-grill room. The stock photos lean "classic diner". Please confirm they don't misrepresent the place.
+- [ ] **Permission to use the photos.** All 17 photos show K Bar's own food or building (list in ASSET_CREDITS.md):
+  - 15 are K Bar's menu photos from its DoorDash store. Please confirm the site may use them.
+  - The storefront photo (by Leigh Oates) and the fried pickles photo (by a customer) come from Google Maps. These need the contributors' permission, or replacing with the owners' own shots.
+- [ ] **More photos.** There are no photos of the dining room, the counter, breakfast or the family. A few phone photos taken in daylight would round out the gallery and Our Story.
 
 ## 6. Branding
 
-- [ ] **Logo.** The red "K" disc and wordmark were drawn for this concept. If K Bar has its own logo or sign lettering, we will use that instead.
+- [ ] **Logo.** The mark is traced from the red "K BAR" sign in the shop windows. If the owners have the original artwork, we will swap it in for an exact match.
 - [ ] **Colors.** Cherry red, cream and burgundy, with a checker pattern. Please approve.
 - [ ] **Social accounts.** Is there an official Facebook or Instagram page? None are linked, because none were verified (`social` in `restaurant.ts`).
-- [ ] **Footer credit.** "Website by OneMalachite Studios" can stay, change, or be hidden (`project.credit.show = false`).
 
 ## 7. Launch settings
 

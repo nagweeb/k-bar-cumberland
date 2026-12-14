@@ -2,35 +2,31 @@
 
 ## Photography
 
-Every photo on this site is **representative stock photography**. None of it shows K Bar's own food, staff or dining room, and the site labels it that way: the captions say "Representative photo", and the footer explains that the photography is representative.
+Every photo on the site shows K Bar's own food or building. There is no stock photography. The footer names the sources, and the gallery lightbox credits each photo.
 
-All images come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license). That licence allows free commercial use and doesn't require attribution, but we credit the photographers anyway. Replace these with the restaurant's own photos before launch if possible (see OWNER_CHECKLIST.md).
+**Permission is still needed before launch.** These photos were collected from public listings for this concept. The owners must approve their use, and the two Google Maps photos also need their contributors' permission (or should be replaced). See OWNER_CHECKLIST.md.
 
-| File (`src/assets/photos/`) | Used for | Photographer | Unsplash photo |
-|---|---|---|---|
-| `burger-studio.jpg`, `burger-cutout.png` | Home hero burger (cut-out made from the original) | David Foodphototasty (@phototastyfood) | https://unsplash.com/photos/E94j3rMcxlw |
-| `burger-fries.jpg` | Gallery | Emanuel Ekström (@emanuelekstrom) | https://unsplash.com/photos/DHxLfzqhoIk |
-| `burger-booth.jpg` | Favorites No. 1, gallery | Aleisha Kalina (@aleishakalina) | https://unsplash.com/photos/fQOLgH394Ck |
-| `fries-basket.jpg` | Order section, menu (sides), gallery | Mitchell Luo (@mitchel3uo) | https://unsplash.com/photos/ChXHveqrb28 |
-| `fries-close.jpg` | Favorites No. 5 | lap lap (@laper) | https://unsplash.com/photos/AQO133kB9fc |
-| `pancakes-syrup.jpg` | Favorites No. 6, gallery | Luke Tokaryk (@lukelukeluke) | https://unsplash.com/photos/dzlk_GjTpsM |
-| `pancakes-stack.jpg` | Spare (not currently shown) | Leighann Blackwood (@ohleighann) | https://unsplash.com/photos/HCGCpFxQlrA |
-| `breakfast-home-fries.jpg` | Menu (breakfast), story teaser, gallery | Luke Tokaryk (@lukelukeluke) | https://unsplash.com/photos/VANvc2u1eic |
-| `breakfast-eggs-bacon.jpg` | Gallery | Snappr (@snappr) | https://unsplash.com/photos/vN0UyWCeZJs |
-| `chicken-tenders.jpg` | Favorites No. 3, gallery | Lee Milo (@miloleetw) | https://unsplash.com/photos/bG8sQGD8Bi8 |
-| `club-sandwich.jpg` | Favorites No. 4, menu (sandwiches), gallery | Alberto Gasco (@alberto_gasco) | https://unsplash.com/photos/pdbdsuFYYmc |
-| `crab-cakes.jpg` | Favorites No. 2, gallery | Carlos Perales (@karloswayne) | https://unsplash.com/photos/HMGaDUg81WQ |
-| `fish-basket.jpg` | Menu (chicken & seafood), gallery | Davey Gravy (@davey_gravy) | https://unsplash.com/photos/YpQGo0QTshE |
-| `fish-fries.jpg` | Gallery | Meelan Bawjee (@milodude) | https://unsplash.com/photos/A_tPBct4tz8 |
-| `cherry-pie.jpg` | Menu (desserts), Our Story, gallery | Diliara Garifullina (@dilja96) | https://unsplash.com/photos/ftrv8LiVZso |
-| `berry-pie.jpg` | Gallery | Oli Bekh (@olii_bekh) | https://unsplash.com/photos/StHdY7vlmwg |
-| `coffee-red-mug.jpg` | Story teaser, gallery | T (@tanyabarrow) | https://unsplash.com/photos/g-xScD7RSDY |
-| `coffee-white-mug.jpg` | Our Story | Leo_Visions (@leo_visions_) | https://unsplash.com/photos/kSvDeGH_X4c |
-| `diner-booth.jpg` | Spare (not currently shown) | Aaron Simpson (@theaaronsimpson) | https://unsplash.com/photos/p7rzafKA44U |
-| `diner-stools.jpg` | Our Story | T (@tanyabarrow) | https://unsplash.com/photos/oqnf3d3Ss2M |
-| `diner-neon-booth.jpg` | Spare (not currently shown) | Angel Maldonado (@angelmalrey) | https://unsplash.com/photos/coYNAQZmmu8 |
+| File (`src/assets/photos/`) | Shows | Source |
+|---|---|---|
+| `bacon-swiss-mushroom.jpg` | Bacon Swiss mushroom burger (home hero) | K Bar's DoorDash menu |
+| `bacon-cheeseburger.jpg` | Bacon cheeseburger | K Bar's DoorDash menu |
+| `hamburger.jpg` | Hamburger | K Bar's DoorDash menu |
+| `crab-cake-fries.jpg` | Homemade crab cake with fries | K Bar's DoorDash menu |
+| `pile-up.jpg` | The Pile-Up | K Bar's DoorDash menu |
+| `chef-salad.jpg` | Chef salad | K Bar's DoorDash menu |
+| `house-salad.jpg` | House salad | K Bar's DoorDash menu |
+| `wing-dings.jpg` | Wing dings | K Bar's DoorDash menu |
+| `tuna-melt.jpg` | Tuna melt | K Bar's DoorDash menu |
+| `chili-cup.jpg` | Homemade chili | K Bar's DoorDash menu |
+| `vegetable-soup.jpg` | Vegetable soup | K Bar's DoorDash menu |
+| `potato-soup.jpg` | Potato soup | K Bar's DoorDash menu |
+| `mac-salad.jpg` | Macaroni salad | K Bar's DoorDash menu |
+| `potato-salad.jpg` | Potato salad | K Bar's DoorDash menu |
+| `apple-sauce.jpg` | Apple sauce | K Bar's DoorDash menu |
+| `storefront.jpg` | The building at 1118 Virginia Avenue | Leigh Oates, via Google Maps |
+| `fried-pickles.jpg` | Fried pickles to go | A customer, via Google Maps |
 
-`scripts/fetch-photos.mjs` lists the same IDs. Running `npm run photos` downloads the set again.
+The DoorDash photos are the merchant's menu item images, saved at full size from DoorDash's image host. They were resized to 2000px wide and re-encoded. The images were not edited beyond that; the site crops them with CSS only.
 
 ## Fonts
 
@@ -40,17 +36,11 @@ All three are self-hosted through [Fontsource](https://fontsource.org) and licen
 - **Oswald** (Vernon Adams and contributors)
 - **DM Sans** (Colophon Foundry, Jonny Pinhorn, Indian Type Foundry)
 
-## Graphics made for this project
+## Logo and graphics
 
-OneMalachite Studios drew these in SVG for this site, and they belong to the project:
-
-- the K disc mark and favicons
-- the stamp
-- the hand-drawn doodles
-- the line icons
-- the checker and sunburst patterns
-
-They are not the restaurant's registered branding. K Bar's own logo, if it has one, should replace the mark. The social share image (`public/og-image.jpg`) was rendered from the site's own hero.
+- **Logo.** The K Bar mark is redrawn in SVG from the red-on-black sign in the shop windows, as seen in the storefront photo: a red "K" over "BAR". It is a tracing for this concept, not an official file. If the owners have the original artwork, it should replace the tracing (`src/components/Wordmark.astro`, and `scripts/make-icons.mjs` for the favicons).
+- **Drawn for this site:** the stamp, the hand-drawn doodles, the line icons, and the checker and sunburst patterns.
+- **Social share image** (`public/og-image.jpg`): rendered from the site's own home hero.
 
 ## Data sources
 
@@ -58,6 +48,7 @@ The business facts were supplied in the project brief and checked against the pu
 
 - address, phone and hours
 - ratings and review counts
-- the DoorDash store link and its listed prices
+- the DoorDash store link
+- the full DoorDash menu with its prices
 
 The site doesn't reproduce any review text. The review "themes" are paraphrased summaries.

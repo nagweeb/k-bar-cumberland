@@ -6,10 +6,9 @@ import { withBase } from '../lib/url';
 import Stamp from './Stamp.astro';
 import Stars from './Stars.astro';
 import Icon from './Icon.astro';
-import Doodle from './Doodle.astro';
 
 const google = ratings.find((r) => r.platform === 'Google')!;
-const burger = photos['burger-cutout'];
+const burger = photos['bacon-swiss-mushroom'];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -39,32 +38,39 @@ const burger = photos['burger-cutout'];
   </div>
 
   <div class="hero__stage on-red">
-    <svg class="hero__rays" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
-      <g>
-        {
-          Array.from({ length: 36 }, (_, i) => (
-            <path d="M400 400 L392 -400 L408 -400 Z" transform={`rotate(${i * 10} 400 400)`} />
-          ))
-        }
-      </g>
-    </svg>
-    <div class="hero__plate" aria-hidden="true"></div>
-    <Image
-      class="hero__burger"
-      src={burger.src}
-      alt={burger.alt}
-      widths={[480, 720, 960, 1280, 1600]}
-      sizes="(max-width: 899px) 92vw, 46vw"
-      loading="eager"
-      fetchpriority="high"
-      format="webp"
-      quality={82}
-    />
+    <div class="hero__dish">
+      <svg class="hero__rays" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+        <g>
+          {
+            Array.from({ length: 36 }, (_, i) => (
+              <path d="M400 400 L392 -400 L408 -400 Z" transform={`rotate(${i * 10} 400 400)`} />
+            ))
+          }
+        </g>
+      </svg>
+      <div class="hero__sun" aria-hidden="true"></div>
+      <figure class="hero__photo">
+        <Image
+          class="hero__burger"
+          src={burger.src}
+          alt={burger.alt}
+          widths={[480, 720, 960, 1280]}
+          sizes="(max-width: 899px) 80vw, 40vw"
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+          quality={80}
+        />
+      </figure>
+      <p class="hero__note" aria-hidden="true">
+        <span>Bacon Swiss<br />mushroom burger</span>
+        <svg class="hero__arrow" viewBox="0 0 96 88" focusable="false">
+          <path d="M70 4c14 22 12 48-10 62-12 8-28 10-44 8" />
+          <path d="M28 64 14 74l14 10" />
+        </svg>
+      </p>
+    </div>
     <Stamp class="hero__stamp" size={176} />
-    <p class="hero__note" aria-hidden="true">
-      <span>The bacon<br />cheeseburger</span>
-      <Doodle name="arrow-curl" size={56} />
-    </p>
   </div>
   <div class="checker hero__checker" aria-hidden="true"></div>
 </section>
@@ -129,42 +135,64 @@ const burger = photos['burger-cutout'];
     position: relative;
     overflow: hidden;
     display: grid;
-    place-items: end center;
-    padding: 72px 6% 0;
+    place-items: center;
+    /* top clears the stamp, bottom clears the checker strip */
+    padding: 96px 6% 72px;
     isolation: isolate;
+  }
+  /* Everything in the stage is centred on the dish, so rays, backdrop and plate stay aligned at any width */
+  .hero__dish {
+    position: relative;
+    width: min(84%, 600px);
+    margin-top: 4%;
   }
   .hero__rays {
     position: absolute;
     left: 50%;
-    top: 58%;
-    width: 170%;
+    top: 46%;
+    width: 360%;
     height: auto;
     transform: translate(-50%, -50%);
     fill: var(--red-deep);
     opacity: 0.9;
-    z-index: -2;
+    z-index: -3;
+    pointer-events: none;
   }
-  .hero__plate {
+  .hero__sun {
     position: absolute;
     left: 50%;
-    bottom: 0;
-    width: 88%;
+    top: 46%;
+    width: 118%;
     aspect-ratio: 1;
-    transform: translate(-50%, 50%);
+    transform: translate(-50%, -50%);
     border-radius: 50%;
     background: var(--burgundy);
-    z-index: -1;
+    box-shadow: 0 0 0 14px rgb(116 29 25 / 0.35);
+    z-index: -2;
+  }
+  /* The real plate photo, printed and pinned slightly askew on the sunburst */
+  .hero__photo {
+    position: relative;
+    margin: 0;
+    padding: 12px;
+    background: var(--ivory);
+    border-radius: 4px;
+    transform: rotate(-2.5deg);
+    box-shadow:
+      0 2px 0 rgb(36 33 30 / 0.12),
+      0 28px 40px rgb(36 10 8 / 0.45);
   }
   .hero__burger {
-    position: relative;
-    width: min(100%, 680px);
+    display: block;
+    width: 100%;
     height: auto;
-    margin-bottom: 6px; /* the flat cut of the bun tucks behind the checker strip */
-    filter: drop-shadow(0 28px 24px rgb(48 10 8 / 0.45));
-  }
-  :global(.hero__stamp) {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 52%;
+    border-radius: 2px;
+  }  :global(.hero__stamp) {
     position: absolute;
-    top: 40px;
+    top: 32px;
     left: 32px;
     transform: rotate(-12deg);
     transition: transform 900ms var(--ease);
@@ -175,25 +203,29 @@ const burger = photos['burger-cutout'];
   }
   .hero__note {
     position: absolute;
-    right: 28px;
-    top: 56px;
-    display: flex;
-    align-items: flex-start;
-    gap: 4px;
+    right: -4%;
+    top: -22%;
+    display: grid;
+    justify-items: end;
     font-family: var(--f-display);
     font-weight: 700;
     font-variation-settings: 'SOFT' 100, 'WONK' 1;
-    font-size: 19px;
+    font-size: 20px;
     line-height: 1.05;
     color: var(--butter);
     text-align: right;
     transform: rotate(4deg);
   }
-  .hero__note :global(svg) {
-    transform: scaleX(-1) rotate(-30deg) translate(-12px, 24px);
-    color: var(--mustard);
-  }
-  .hero__checker {
+  .hero__arrow {
+    width: 76px;
+    height: auto;
+    margin: 2px 28px 0 0;
+    fill: none;
+    stroke: var(--mustard-ink);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }  .hero__checker {
     position: absolute;
     left: 0;
     right: 0;
@@ -207,7 +239,7 @@ const burger = photos['burger-cutout'];
       animation: rise 700ms var(--ease) both;
       animation-delay: calc(80ms + var(--d) * 110ms);
     }
-    .hero__burger {
+    .hero__photo {
       animation: burger-in 900ms var(--ease) 120ms both;
     }
     :global(.hero__stamp) {
@@ -223,7 +255,7 @@ const burger = photos['burger-cutout'];
   @keyframes burger-in {
     from {
       opacity: 0;
-      transform: translateY(32px) scale(0.97);
+      transform: translateY(32px) rotate(-6deg);
     }
   }
   @keyframes stamp-in {
@@ -234,8 +266,16 @@ const burger = photos['burger-cutout'];
   }
 
   @media (max-width: 1199px) {
+    .hero__dish {
+      width: 90%;
+    }
     .hero__note {
-      display: none;
+      font-size: 17px;
+      right: -2%;
+    }
+    .hero__arrow {
+      width: 60px;
+      margin-right: 20px;
     }
   }
   @media (max-width: 899px) {
@@ -256,22 +296,38 @@ const burger = photos['burger-cutout'];
       font-size: clamp(34px, 10.8vw, 76px);
     }
     .hero__stage {
-      min-height: 0;
-      padding: 72px var(--gutter) 0;
+      padding: 120px var(--gutter) 64px;
     }
-    .hero__burger {
-      width: min(92%, 560px);
+    .hero__dish {
+      width: min(80%, 460px);
+      margin-top: 0;
     }
     :global(.hero__stamp) {
       top: 16px;
       left: 16px;
-      width: 116px !important;
-      height: 116px !important;
+      width: 112px !important;
+      height: 112px !important;
+    }
+    .hero__note {
+      top: -34%;
+      right: -6%;
+      font-size: 16px;
+    }
+    .hero__arrow {
+      width: 48px;
+      margin-right: 16px;
     }
   }
-  @media (max-width: 459px) {
+  @media (max-width: 359px) {
+    .hero__note {
+      display: none;
+    }
+  }  @media (max-width: 459px) {
     .hero__actions .btn {
       flex: 1 1 100%;
+    }
+    .hero__rating-sep {
+      display: none;
     }
   }
 </style>

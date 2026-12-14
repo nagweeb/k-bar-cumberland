@@ -79,15 +79,6 @@ const year = new Date().getFullYear();
     <Doodle name="fork-knife" size={28} class="site-footer__doodle" />
     <p>© <span data-year>{year}</span> {restaurant.name}, Cumberland, Maryland</p>
     {project.isConcept && <p class="site-footer__concept">{project.conceptNotice}</p>}
-    {
-      project.credit.show && (
-        <p class="site-footer__credit">
-          <a href={project.credit.url} target="_blank" rel="noopener">
-            {project.credit.label}
-          </a>
-        </p>
-      )
-    }
     <a class="site-footer__top" href="#top">
       <Icon name="arrow-up" size={18} /> Back to top
     </a>
@@ -193,20 +184,10 @@ const year = new Date().getFullYear();
   .site-footer__base > p:first-of-type {
     grid-column: 2;
   }
-  .site-footer__concept,
-  .site-footer__credit {
+  .site-footer__concept {
     grid-column: 2;
     font-size: 13px;
-  }
-  .site-footer__concept {
     max-width: 62em;
-  }
-  .site-footer__credit a {
-    text-decoration: none;
-    border-bottom: 1px solid var(--cream-line);
-  }
-  .site-footer__credit a:hover {
-    border-color: currentColor;
   }
   .site-footer__top {
     grid-column: 3;

@@ -18,12 +18,12 @@ const items = await Promise.all(
 <Base
   path="gallery/"
   title="Gallery | K Bar, Cumberland, MD"
-  description="Burgers, breakfast plates, fried chicken and seafood, fresh-cut fries and homemade pie: a look at the kind of home-style cooking served at K Bar in Cumberland, Maryland."
+  description="Photos from K Bar in Cumberland, Maryland: quarter-pound burgers, homemade crab cakes, the Pile-Up, homemade soups and the shop on Virginia Avenue."
 >
   <PageHero
     kicker="Gallery"
-    title="Pulled from the <em>photo album</em>"
-    lede="A taste of the diner classics on the K Bar menu. These are representative photos for this design concept and are ready to be swapped for the restaurant’s own."
+    title="Straight from <em>the kitchen</em>"
+    lede="Quarter-pound burgers, crab cakes from a family recipe that goes back more than 50 years, soups made in house, and the little white building on Virginia Avenue where it all comes off the grill."
     doodle="sparkle"
   />
 
@@ -50,6 +50,7 @@ const items = await Promise.all(
                 data-full={it.large}
                 data-alt={it.p.alt}
                 data-caption={it.caption}
+                data-credit={it.p.credit}
                 aria-label={`Open photo: ${it.caption}`}
               >
                 <Picture
@@ -58,9 +59,9 @@ const items = await Promise.all(
                   formats={['avif', 'webp']}
                   widths={[360, 560, 800]}
                   sizes="(max-width: 599px) 92vw, (max-width: 999px) 46vw, 30vw"
-                  loading="eager"
-                  fetchpriority={i < 3 ? 'high' : 'low'}
+                  loading={i < 6 ? 'eager' : 'lazy'}
                   decoding="async"
+                  style={it.p.focus ? `object-position:${it.p.focus}` : undefined}
                 />
               </button>
               <p class="snap__cap">{it.caption}</p>
@@ -68,7 +69,6 @@ const items = await Promise.all(
           ))
         }
       </ul>
-      <p class="small muted gallery__credit">Photos: Unsplash contributors, used under the Unsplash License. Full credits in the project files.</p>
     </div>
   </section>
 
@@ -79,6 +79,7 @@ const items = await Promise.all(
         <figcaption>
           <span data-lb-cap></span>
           <span class="lightbox__count tnum" data-lb-count></span>
+          <span class="lightbox__credit" data-lb-credit></span>
         </figcaption>
       </figure>
       <button type="button" class="lb-btn lb-prev" data-lb-prev><Icon name="chev-left" size={28} /><span class="sr-only">Previous photo</span></button>
@@ -121,13 +122,13 @@ const items = await Promise.all(
     background: var(--red);
     color: var(--ivory);
   }
+  /* Every photo is the same overhead shot on the same table, so a regular grid keeps them reading as one set */
   .album {
-    columns: 3;
-    column-gap: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 32px;
   }
   .snap {
-    break-inside: avoid;
-    margin-bottom: 36px;
     padding: 12px 12px 0;
     background: var(--ivory);
     border: 1px solid var(--line);
@@ -161,7 +162,10 @@ const items = await Promise.all(
     cursor: zoom-in;
   }
   .snap__btn :global(img) {
+    display: block;
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
   .snap__cap {
     padding: 12px 4px 14px;
@@ -172,19 +176,15 @@ const items = await Promise.all(
     color: var(--ink-2);
     text-align: center;
   }
-  .gallery__credit {
-    text-align: center;
-    margin-top: 16px;
-  }
   @media (max-width: 999px) {
     .album {
-      columns: 2;
-      column-gap: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 24px;
     }
   }
   @media (max-width: 599px) {
     .album {
-      columns: 1;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -254,13 +254,24 @@ const items = await Promise.all(
   }
   .lightbox figcaption {
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
     font-family: var(--f-cond);
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .lightbox__count {
     opacity: 0.7;
+  }
+  .lightbox__credit {
+    flex-basis: 100%;
+    text-align: center;
+    font-family: var(--f-body);
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 0.75;
   }
   .lb-btn {
     position: absolute;
@@ -344,6 +355,7 @@ const items = await Promise.all(
   const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
   const cap = dialog.querySelector<HTMLElement>('[data-lb-cap]')!;
   const count = dialog.querySelector<HTMLElement>('[data-lb-count]')!;
+  const credit = dialog.querySelector<HTMLElement>('[data-lb-credit]')!;
   const openers = [...document.querySelectorAll<HTMLButtonElement>('[data-open]')];
   let current = 0;
   let opener: HTMLElement | null = null;
@@ -360,6 +372,12 @@ const items = await Promise.all(
     img.alt = btn.dataset.alt ?? '';
     cap.textContent = btn.dataset.caption ?? '';
     count.textContent = `${current + 1} / ${list.length}`;
+    credit.textContent = btn.dataset.credit ? `Photo: ${btn.dataset.credit}` : '';
+    // Warm the neighbours so previous/next swap instantly
+    [-1, 1].forEach((d) => {
+      const n = list[(current + d + list.length) % list.length];
+      if (n?.dataset.full) new Image().src = n.dataset.full;
+    });
   }
   function step(d: number) {
     const list = visible();
@@ -385,6 +403,11 @@ const items = await Promise.all(
   dialog.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      const l = visible();
+      if (l.length) show(e.key === 'Home' ? l[0] : l[l.length - 1]);
+    }
   });
   // Click on the dark backdrop closes
   dialog.addEventListener('click', (e) => {
