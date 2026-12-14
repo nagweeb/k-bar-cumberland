@@ -1,0 +1,268 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Stamp from '../components/Stamp.astro';
+import Doodle from '../components/Doodle.astro';
+import Icon from '../components/Icon.astro';
+import OrderCta from '../components/OrderCta.astro';
+import { photos } from '../config/photos';
+import { withBase } from '../lib/url';
+import { project } from '../config/restaurant';
+
+const mug = photos['coffee-white-mug'];
+const pie = photos['cherry-pie'];
+const stools = photos['diner-stools'];
+
+const values = [
+  { doodle: 'cup' as const, title: 'Early mornings', body: 'Doors open at 8 on weekdays and 7 on Saturdays, with eggs, home fries, gravy and pancakes on the griddle.' },
+  { doodle: 'fries' as const, title: 'Cooked the familiar way', body: 'Burgers, fried chicken, crab cakes and fries, made the home-style way regulars expect.' },
+  { doodle: 'star' as const, title: 'A seat for everyone', body: 'Families, workers on lunch break and longtime neighbors, all at the same tables.' },
+];
+---
+
+<Base
+  path="our-story/"
+  title="Our Story | K Bar, Family-Owned Diner in Cumberland, MD"
+  description="K Bar is a family-owned American diner on Virginia Avenue in Cumberland, Maryland, run by three generations of the same family."
+>
+  <PageHero
+    kicker="Our story"
+    title="Three generations.<br /><em>One neighborhood table.</em>"
+    doodle="fork-knife"
+  />
+
+  <section class="section paper paper--ivory story-page" aria-label="About K Bar">
+    <div class="wrap story-page__grid">
+      <div class="story-page__text" data-reveal>
+        <p class="story-page__drop">
+          For three generations, the same family has kept K Bar rooted in the traditions of home-style American cooking.
+        </p>
+        <p>
+          Here on Virginia Avenue in Cumberland, the focus has always been simple. Serve good food, make people feel
+          welcome and give them a reason to come back.
+        </p>
+        <p>
+          Whether you’re stopping in for an early breakfast, grabbing a burger for lunch or picking up dinner for the
+          family, there’s a place for you at K Bar.
+        </p>
+        {project.isConcept && <p class="small muted">Proposed copy, written for the family’s review and approval.</p>}
+        <div class="btn-row">
+          <a class="btn" href={withBase('menu/')}>See the menu <Icon name="arrow" /></a>
+          <a class="btn btn--cream" href={withBase('visit/')}>Plan a visit</a>
+        </div>
+      </div>
+
+      <div class="story-page__collage" data-reveal style="--d:1">
+        <figure class="snap snap--1">
+          <Picture src={mug.src} alt={mug.alt} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 899px) 60vw, 26vw" loading="lazy" />
+        </figure>
+        <figure class="snap snap--2">
+          <Picture src={pie.src} alt={pie.alt} formats={['avif', 'webp']} widths={[400, 640]} sizes="(max-width: 899px) 50vw, 20vw" loading="lazy" />
+        </figure>
+        <Stamp class="story-page__stamp" size={160} />
+        <p class="story-page__caption small muted">Representative photography</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-red values" aria-labelledby="values-title">
+    <div class="wrap">
+      <h2 id="values-title" class="display h2 values__title" data-reveal>What hasn’t changed</h2>
+      <ol class="values__list">
+        {
+          values.map((v, i) => (
+            <li data-reveal style={`--d:${i}`}>
+              <Doodle name={v.doodle} size={56} />
+              <h3 class="h3">{v.title}</h3>
+              <p>{v.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section paper place" aria-labelledby="place-title">
+    <div class="wrap place__grid">
+      <figure class="place__photo" data-reveal>
+        <Picture src={stools.src} alt={stools.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 899px) 100vw, 50vw" loading="lazy" />
+        <figcaption class="small muted">Representative diner photography, not K Bar’s dining room</figcaption>
+      </figure>
+      <div class="place__text" data-reveal style="--d:1">
+        <p class="kicker text-red">The neighborhood</p>
+        <h2 id="place-title" class="display h2">Virginia Avenue, Cumberland</h2>
+        <p class="lede">
+          K Bar sits on Virginia Avenue in Cumberland, in the mountains of Western Maryland. Stop in on the way to work,
+          after a morning on the trail, or whenever the craving for a good burger hits.
+        </p>
+        <p class="place__loc">
+          <Doodle name="mountains" size={56} />
+          <span>Allegany County, Maryland<br /><span class="tnum">39.63° N · 78.77° W</span></span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <OrderCta title="Pull up a chair" />
+</Base>
+
+<style>
+  .story-page__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(48px, 7vw, 112px);
+    align-items: center;
+  }
+  .story-page__text {
+    display: grid;
+    gap: 20px;
+    font-size: 19px;
+    color: var(--ink-2);
+    max-width: 34em;
+  }
+  .story-page__drop {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-variation-settings: 'SOFT' 100, 'opsz' 48;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .story-page__drop::first-letter {
+    float: left;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+    font-size: 3.3em;
+    line-height: 0.82;
+    margin: 0.04em 0.1em 0 0;
+    color: var(--red);
+  }
+  .story-page__text .btn-row {
+    margin-top: 12px;
+  }
+  .story-page__collage {
+    position: relative;
+    min-height: 520px;
+  }
+  .snap {
+    position: absolute;
+    background: var(--butter);
+    padding: 12px 12px 36px;
+    box-shadow: 8px 10px 0 rgb(36 33 30 / 0.14);
+    border: 1px solid var(--line);
+  }
+  .snap :global(img),
+  .snap :global(picture) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .snap--1 {
+    width: 66%;
+    aspect-ratio: 4 / 5;
+    right: 0;
+    top: 0;
+    transform: rotate(3deg);
+  }
+  .snap--2 {
+    width: 48%;
+    aspect-ratio: 1;
+    left: 0;
+    bottom: 24px;
+    transform: rotate(-5deg);
+  }
+  :global(.story-page__stamp) {
+    position: absolute;
+    left: 6%;
+    top: 4%;
+    transform: rotate(-10deg);
+  }
+  .story-page__caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+  .values__title {
+    margin-bottom: 48px;
+  }
+  .values__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    counter-reset: v;
+  }
+  .values__list li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-top: 24px;
+    border-top: 2px solid var(--cream-line);
+  }
+  .values__list :global(svg) {
+    color: var(--mustard);
+  }
+  .values__list p {
+    color: rgb(255 244 220 / 0.86);
+  }
+
+  .place__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .place__photo {
+    display: grid;
+    gap: 8px;
+  }
+  .place__photo :global(img) {
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    width: 100%;
+  }
+  .place__text {
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 900px) {
+    .place__text .h2 {
+      font-size: clamp(40px, 4.4vw, 64px);
+    }
+  }
+  .place__loc {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--f-cond);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: var(--red);
+  }
+
+  @media (max-width: 899px) {
+    .story-page__grid,
+    .place__grid {
+      grid-template-columns: 1fr;
+    }
+    .story-page__collage {
+      min-height: 0;
+      aspect-ratio: 1;
+      max-width: 520px;
+      width: 100%;
+      margin-inline: auto;
+    }
+    :global(.story-page__stamp) {
+      width: 112px !important;
+      height: 112px !important;
+    }
+    .values__list {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

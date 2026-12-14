@@ -1,0 +1,668 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Doodle from '../components/Doodle.astro';
+import { menu, priceNotice, showInStorePrices } from '../config/menu';
+import { photos } from '../config/photos';
+import { links, restaurant } from '../config/restaurant';
+
+const categories = menu
+  .map((c) => ({ ...c, items: c.items.filter((i) => i.available) }))
+  .filter((c) => c.items.length > 0);
+const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'historical'));
+---
+
+<Base
+  path="menu/"
+  title="Menu | K Bar, American Diner in Cumberland, MD"
+  description="The K Bar menu: breakfast, burgers and sandwiches, chicken and seafood, homemade crab cakes, fresh-cut fries, kids meals and homemade pie in Cumberland, Maryland."
+>
+  <PageHero
+    kicker="Breakfast · Lunch · Early dinner"
+    title="The <em>K Bar</em> menu"
+    lede="Breakfast plates, burgers, fried chicken and seafood, fresh-cut fries and homemade pie. Order online for pickup or delivery, or call ahead."
+    doodle="burger"
+  >
+    <div class="btn-row no-print">
+      <a class="btn" href={links.doordash} target="_blank" rel="noopener"><Icon name="bag" /> Order on DoorDash</a>
+      <a class="btn btn--cream" href={restaurant.phoneHref}><Icon name="phone" /> Call {restaurant.phoneDisplay}</a>
+    </div>
+  </PageHero>
+
+  <div class="menu-tools no-print" data-menu-tools>
+    <div class="wrap menu-tools__inner">
+      <nav class="cats" aria-label="Menu categories">
+        <ul data-cats>
+          {
+            categories.map((c) => (
+              <li>
+                <a href={`#${c.id}`} data-cat-link={c.id}>
+                  {c.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="search" role="search">
+        <label for="menu-search" class="sr-only">Search the menu</label>
+        <Icon name="search" size={18} class="search__icon" />
+        <input id="menu-search" type="search" placeholder="Search" autocomplete="off" data-search />
+        <button type="button" class="search__clear" data-search-clear hidden>
+          <Icon name="close" size={18} /><span class="sr-only">Clear search</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section class="menu-page paper" aria-label="Full menu">
+    <div class="wrap">
+      <div class="notice" role="note">
+        <p class="notice__main"><strong>Prices.</strong> {priceNotice}</p>
+        <ul class="notice__legend">
+          <li><span class="legend-price tnum">$11.85</span> DoorDash ordering price</li>
+          {
+            hasHistorical && (
+              <li>
+                <span class="legend-mark" aria-hidden="true" /> Listed on earlier K Bar menus. Call to check today
+              </li>
+            )
+          }
+        </ul>
+      </div>
+
+      <p class="search-status" aria-live="polite" data-search-status></p>
+
+      <div class="sheet">
+        <div class="sheet__head" aria-hidden="true">
+          <span>K Bar</span>
+          <Doodle name="star" size={16} />
+          <span>1118 Virginia Ave</span>
+          <Doodle name="star" size={16} />
+          <span class="tnum">{restaurant.phoneDisplay}</span>
+        </div>
+
+        {
+          categories.map((c, ci) => {
+            const p = c.photo ? photos[c.photo] : undefined;
+            return (
+              <section class:list={['cat', { 'cat--photo': !!p, 'cat--flip': ci % 2 === 1 }]} id={c.id} data-cat aria-labelledby={`${c.id}-title`}>
+                <header class="cat__head">
+                  <Doodle name={c.icon} size={44} class="cat__doodle" />
+                  <div>
+                    <h2 id={`${c.id}-title`} class="display cat__title">
+                      {c.title}
+                    </h2>
+                    <p class="cat__blurb">{c.blurb}</p>
+                  </div>
+                </header>
+                <div class="cat__body">
+                  <ul class="items">
+                    {c.items.map((item) => (
+                      <li
+                        class:list={['item', { 'item--hist': item.source === 'historical' }]}
+                        data-item
+                        data-search-text={`${item.name} ${item.note ?? ''} ${c.title}`.toLowerCase()}
+                      >
+                        <div class="item__line">
+                          <h3 class="item__name">
+                            {item.name}
+                            {item.source === 'historical' && (
+                              <span class="item__mark" title="Listed on earlier menus. Call to confirm">
+                                <span class="sr-only">(from earlier menus, call to confirm)</span>
+                              </span>
+                            )}
+                          </h3>
+                          {(item.doordashPrice || (showInStorePrices && item.inStorePrice)) && (
+                            <>
+                              <span class="item__dots" aria-hidden="true" />
+                              <span class="item__price tnum">
+                                {showInStorePrices && item.inStorePrice ? item.inStorePrice : item.doordashPrice}
+                                {!(showInStorePrices && item.inStorePrice) && <span class="sr-only"> on DoorDash</span>}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                        {item.note && <p class="item__note">{item.note}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                  {p && (
+                    <figure class="cat__photo">
+                      <Picture src={p.src} alt={p.alt} formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(max-width: 899px) 90vw, 30vw" loading="lazy" />
+                      <figcaption>Representative photo</figcaption>
+                    </figure>
+                  )}
+                </div>
+                <div class="cat__foot no-print">
+                  <a class="btn btn--sm" href={links.doordash} target="_blank" rel="noopener">
+                    <Icon name="bag" size={16} /> Order {c.title.toLowerCase()} on DoorDash
+                  </a>
+                </div>
+              </section>
+            );
+          })
+        }
+
+        <div class="empty" data-search-empty hidden>
+          <Doodle name="cup" size={56} />
+          <p class="h3">Nothing on the board by that name</p>
+          <p>Try another word, or call the kitchen. They may be able to make it.</p>
+          <a class="btn btn--sm" href={restaurant.phoneHref}><Icon name="phone" size={16} /> {restaurant.phoneDisplay}</a>
+        </div>
+      </div>
+
+      <aside class="diet" aria-labelledby="diet-title">
+        <Doodle name="fork-knife" size={48} />
+        <div>
+          <h2 id="diet-title" class="h3">Checking an ingredient or allergy?</h2>
+          <p>
+            Menu items, prices and preparation can change. Please call <a href={restaurant.phoneHref} class="tnum">{restaurant.phoneDisplay}</a> to
+            confirm what’s on today and to talk through any dietary needs before you order.
+          </p>
+        </div>
+        <button class="btn btn--sm btn--cream no-print" type="button" data-print>
+          <Icon name="printer" size={16} /> Print menu
+        </button>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- sticky tools ---------- */
+  .menu-tools {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 50;
+    background: var(--ivory);
+    border-bottom: 2px solid var(--ink);
+    border-top: 2px solid var(--ink);
+  }
+  .menu-tools__inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+  }
+  .cats {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  .cats::-webkit-scrollbar {
+    display: none;
+  }
+  .cats ul {
+    display: flex;
+    gap: 4px;
+    width: max-content;
+    padding-right: 32px;
+  }
+  .cats a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius);
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
+  }
+  .cats a:hover {
+    color: var(--red);
+  }
+  .cats a.is-active {
+    background: var(--red);
+    color: var(--ivory);
+  }
+  .search {
+    position: relative;
+    flex: none;
+    width: 240px;
+  }
+  .search input {
+    width: 100%;
+    height: 44px;
+    padding: 0 40px 0 40px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--butter);
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .search input::placeholder {
+    color: var(--ink-3);
+  }
+  .search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .search input:focus-visible {
+    outline-offset: 1px;
+  }
+  :global(.search__icon) {
+    position: absolute;
+    left: 12px;
+    top: 13px;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+  .search__clear {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  @media (max-width: 759px) {
+    .menu-tools__inner {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 0;
+      padding-top: 12px;
+    }
+    .search {
+      width: 100%;
+    }
+    .cats {
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      padding-block: 6px;
+    }
+  }
+
+  /* ---------- page ---------- */
+  .menu-page {
+    padding-block: 48px 96px;
+  }
+  .notice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    border: 2px dashed var(--red);
+    border-radius: var(--radius);
+    background: var(--ivory);
+    font-size: 15px;
+  }
+  .notice__main {
+    max-width: 44em;
+  }
+  .notice__legend {
+    display: grid;
+    gap: 6px;
+    color: var(--ink-2);
+    font-size: 14px;
+  }
+  .notice__legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .legend-price {
+    font-family: var(--f-display);
+    font-weight: 800;
+    color: var(--red);
+  }
+  .legend-mark,
+  .item__mark {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    flex: none;
+  }
+  .search-status {
+    min-height: 0;
+    font-family: var(--f-cond);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .search-status:not(:empty) {
+    margin-bottom: 16px;
+  }
+
+  /* the printed sheet */
+  .sheet {
+    position: relative;
+    background: var(--ivory);
+    border: 2px solid var(--ink);
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
+    border-radius: 2px;
+    padding: clamp(24px, 4vw, 56px);
+    margin: 8px;
+  }
+  .sheet__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--f-cond);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .cat {
+    padding-block: clamp(32px, 4vw, 48px);
+    border-bottom: 2px dotted var(--line-strong);
+    scroll-margin-top: calc(var(--header-h) + 80px);
+  }
+  .cat:last-of-type {
+    border-bottom: 0;
+  }
+  .cat__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  :global(.cat__doodle) {
+    color: var(--red);
+    flex: none;
+  }
+  .cat__title {
+    font-size: clamp(26px, 7.6vw, 56px);
+    color: var(--red);
+  }
+  .cat__blurb {
+    color: var(--ink-3);
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  .cat__body {
+    display: grid;
+    gap: 32px;
+  }
+  .cat--photo .cat__body {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .cat--photo.cat--flip .cat__photo {
+    order: -1;
+  }
+  .cat--photo.cat--flip .cat__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  }
+  .items {
+    columns: 2;
+    column-gap: 48px;
+  }
+  .cat--photo .items {
+    columns: 1;
+  }
+  @media (min-width: 1100px) {
+    .cat--photo .items {
+      columns: 2;
+      column-gap: 40px;
+    }
+  }
+  .item {
+    break-inside: avoid;
+    padding: 10px 0;
+  }
+  .item__line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .item__name {
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .item__dots {
+    flex: 1;
+    min-width: 24px;
+    border-bottom: 2px dotted var(--line-strong);
+    transform: translateY(-5px);
+  }
+  .item__price {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .item__note {
+    font-size: 15px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+  .item.is-hit .item__name {
+    background: linear-gradient(transparent 60%, rgb(233 174 57 / 0.55) 60%);
+  }
+  .cat__photo {
+    position: relative;
+    background: var(--butter);
+    padding: 10px 10px 32px;
+    border: 1px solid var(--line);
+    box-shadow: 6px 6px 0 rgb(36 33 30 / 0.12);
+    transform: rotate(1.2deg);
+  }
+  .cat--flip .cat__photo {
+    transform: rotate(-1.2deg);
+  }
+  .cat__photo :global(img) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+  }
+  .cat__photo figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 8px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .cat__foot {
+    margin-top: 24px;
+  }
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  .empty :global(svg) {
+    color: var(--red);
+  }
+
+  .diet {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 48px;
+    padding: 24px 28px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    background: var(--ivory);
+  }
+  .diet :global(svg) {
+    color: var(--red);
+    flex: none;
+  }
+  .diet > div {
+    flex: 1;
+    display: grid;
+    gap: 6px;
+  }
+  .diet p {
+    color: var(--ink-2);
+  }
+  .diet a {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  @media (max-width: 899px) {
+    .cat--photo .cat__body,
+    .cat--photo.cat--flip .cat__body {
+      grid-template-columns: 1fr;
+    }
+    .cat--photo.cat--flip .cat__photo {
+      order: 0;
+    }
+    .cat__photo {
+      max-width: 440px;
+    }
+  }
+  @media (max-width: 699px) {
+    .items {
+      columns: 1;
+    }
+    .sheet {
+      margin: 6px 0;
+      padding: 20px 16px;
+    }
+    .item__name {
+      font-size: 17px;
+    }
+    .diet {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .cat__foot .btn {
+      white-space: normal;
+      text-align: center;
+      min-height: 48px;
+      padding-block: 8px;
+      line-height: 1.2;
+    }
+  }
+
+  @media print {
+    .menu-page {
+      padding: 0;
+      background: #fff;
+    }
+    .sheet {
+      border: 0;
+      outline: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .cat {
+      break-inside: avoid-page;
+      padding-block: 12pt;
+    }
+    .cat__photo {
+      display: none;
+    }
+    .cat--photo .cat__body {
+      grid-template-columns: 1fr !important;
+    }
+    .items,
+    .cat--photo .items {
+      columns: 2;
+    }
+    .notice {
+      border-style: solid;
+    }
+    .diet {
+      border-width: 1px;
+    }
+  }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-search]');
+  const clear = document.querySelector<HTMLButtonElement>('[data-search-clear]');
+  const status = document.querySelector<HTMLElement>('[data-search-status]');
+  const empty = document.querySelector<HTMLElement>('[data-search-empty]');
+  const cats = [...document.querySelectorAll<HTMLElement>('[data-cat]')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-cat-link]')];
+
+  function filter() {
+    const q = (input?.value ?? '').trim().toLowerCase();
+    let total = 0;
+    for (const cat of cats) {
+      let n = 0;
+      cat.querySelectorAll<HTMLElement>('[data-item]').forEach((item) => {
+        const hit = !q || (item.dataset.searchText ?? '').includes(q);
+        item.hidden = !hit;
+        item.classList.toggle('is-hit', !!q && hit);
+        if (hit) n++;
+      });
+      cat.hidden = n === 0;
+      total += n;
+    }
+    if (clear) clear.hidden = !q;
+    if (empty) empty.hidden = !(q && total === 0);
+    if (status) status.textContent = q ? (total ? `${total} ${total === 1 ? 'item' : 'items'} matching “${q}”` : '') : '';
+  }
+  input?.addEventListener('input', filter);
+  clear?.addEventListener('click', () => {
+    if (!input) return;
+    input.value = '';
+    filter();
+    input.focus();
+  });
+
+  // Highlight the category in view
+  const byId = new Map(links.map((a) => [a.dataset.catLink, a]));
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => a.classList.remove('is-active'));
+        const a = byId.get(e.target.id);
+        if (a) {
+          a.classList.add('is-active');
+          const strip = a.closest<HTMLElement>('.cats');
+          if (strip && strip.scrollWidth > strip.clientWidth) {
+            strip.scrollTo({ left: a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+          }
+        }
+      }
+    },
+    { rootMargin: '-35% 0px -60% 0px' },
+  );
+  cats.forEach((c) => io.observe(c));
+
+  // Clicking a category while a search is active resets the search so the section exists
+  links.forEach((a) =>
+    a.addEventListener('click', () => {
+      if (input && input.value) {
+        input.value = '';
+        filter();
+      }
+    }),
+  );
+
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>

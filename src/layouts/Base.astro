@@ -1,0 +1,165 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/oswald/wght.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '../styles/global.css';
+import { restaurant, links, seo, ratings, social } from '../config/restaurant';
+import { weeklyHours } from '../config/hours';
+import { absoluteUrl, withBase } from '../lib/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+
+interface Props {
+  /** Site path of this page, without the base, e.g. '' or 'menu/' */
+  path: string;
+  title?: string;
+  description?: string;
+}
+const { path, title = seo.title, description = seo.description } = Astro.props;
+
+const canonical = absoluteUrl(path, Astro.site);
+const ogImage = absoluteUrl('og-image.jpg', Astro.site);
+
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const groups = new Map<string, string[]>();
+for (const d of weeklyHours) {
+  if (!d.open || !d.close) continue;
+  const key = `${d.open}-${d.close}`;
+  groups.set(key, [...(groups.get(key) ?? []), dayNames[d.day]]);
+}
+const a = restaurant.address;
+const google = ratings.find((r) => r.platform === 'Google');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': `${absoluteUrl('', Astro.site)}#restaurant`,
+  name: restaurant.name,
+  description: seo.description,
+  url: absoluteUrl('', Astro.site),
+  image: ogImage,
+  logo: absoluteUrl('apple-touch-icon.png', Astro.site),
+  telephone: restaurant.phoneE164,
+  servesCuisine: restaurant.servesCuisine,
+  menu: absoluteUrl('menu/', Astro.site),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: a.street,
+    addressLocality: a.city,
+    addressRegion: a.stateCode,
+    postalCode: a.zip,
+    addressCountry: a.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: restaurant.geo.lat, longitude: restaurant.geo.lng },
+  hasMap: links.directions,
+  openingHoursSpecification: [...groups.entries()].map(([key, days]) => {
+    const [opens, closes] = key.split('-');
+    return { '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes };
+  }),
+  aggregateRating: google
+    ? { '@type': 'AggregateRating', ratingValue: google.score, reviewCount: google.count, bestRating: 5 }
+    : undefined,
+  potentialAction: {
+    '@type': 'OrderAction',
+    target: { '@type': 'EntryPoint', urlTemplate: links.doordash, actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'] },
+  },
+  sameAs: [links.doordash, ...social.map((s) => s.url)],
+};
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={seo.indexing ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
+    <meta name="theme-color" content="#b52b24" />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('manifest.webmanifest')} />
+    <link rel="sitemap" href={withBase('sitemap-index.xml')} />
+
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:site_name" content={restaurant.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="K Bar, a family-owned American diner in Cumberland, Maryland" />
+    <meta property="og:locale" content={seo.locale} />
+    <meta property="restaurant:contact_info:street_address" content={a.street} />
+    <meta property="restaurant:contact_info:locality" content={a.city} />
+    <meta property="restaurant:contact_info:region" content={a.stateCode} />
+    <meta property="restaurant:contact_info:postal_code" content={a.zip} />
+    <meta property="restaurant:contact_info:phone_number" content={restaurant.phoneE164} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="geo.region" content="US-MD" />
+    <meta name="geo.placename" content="Cumberland" />
+
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+
+    <script>
+      import { weeklyHours, holidayHours } from '../config/hours';
+      import { openStatus } from '../lib/hours';
+
+      const TZ = 'America/New_York';
+      function paint() {
+        const s = openStatus(new Date(), TZ, weeklyHours, holidayHours);
+        document.querySelectorAll<HTMLElement>('[data-status]').forEach((el) => {
+          el.textContent = el.dataset.statusFormat === 'short' ? s.short : s.text;
+        });
+        document.querySelectorAll('[data-status-wrap]').forEach((el) => {
+          el.classList.toggle('is-open', s.open);
+          el.classList.toggle('is-closed', !s.open);
+        });
+        document.querySelectorAll('[data-hours-table] [data-day]').forEach((row) => {
+          row.classList.toggle('is-today', Number((row as HTMLElement).dataset.day) === s.weekday);
+        });
+      }
+      paint();
+      setInterval(paint, 60_000);
+
+      document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+
+      // Gentle section reveals
+      const items = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>

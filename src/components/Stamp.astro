@@ -1,0 +1,80 @@
+---
+/** Circular rubber stamp: text set around the ring, a K and stars in the middle. */
+interface Props {
+  text?: string;
+  center?: string;
+  tone?: 'cream' | 'red' | 'ink';
+  size?: number;
+  class?: string;
+}
+const {
+  text = 'Family Owned ★ Three Generations ★ Cumberland, MD ★ ',
+  center = 'K',
+  tone = 'cream',
+  size = 168,
+  class: cls,
+} = Astro.props;
+const id = `stamp-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class:list={['stamp', `stamp--${tone}`, cls]} style={`--size:${size}px`} role="img" aria-label={text.replaceAll('★', ',').replace(/[ ,]+$/, '')}>
+  <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <defs>
+      <path id={id} d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+    </defs>
+    <circle cx="100" cy="100" r="97" class="fill" />
+    <circle cx="100" cy="100" r="92" class="line" fill="none" stroke-width="2" />
+    <circle cx="100" cy="100" r="56" class="line" fill="none" stroke-width="2" />
+    <text class="ring-text">
+      <textPath href={`#${id}`} textLength="462" lengthAdjust="spacing">{text}</textPath>
+    </text>
+    <text x="100" y="124" text-anchor="middle" class="center">{center}</text>
+    <path class="ink" d="M64 100l3 -6 3 6 -6 -4h6z M130 100l3 -6 3 6 -6 -4h6z" />
+  </svg>
+</div>
+
+<style>
+  .stamp {
+    width: var(--size);
+    height: var(--size);
+    --s-bg: var(--butter);
+    --s-ink: var(--red);
+  }
+  .stamp--red {
+    --s-bg: var(--red);
+    --s-ink: var(--butter);
+  }
+  .stamp--ink {
+    --s-bg: var(--ink);
+    --s-ink: var(--mustard);
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .fill {
+    fill: var(--s-bg);
+  }
+  .line {
+    stroke: var(--s-ink);
+  }
+  .ink {
+    fill: var(--s-ink);
+  }
+  .ring-text {
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    fill: var(--s-ink);
+  }
+  .center {
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+    font-size: 72px;
+    fill: var(--s-ink);
+  }
+</style>

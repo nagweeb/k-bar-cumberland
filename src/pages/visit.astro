@@ -1,0 +1,231 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import HoursList from '../components/HoursList.astro';
+import Icon from '../components/Icon.astro';
+import Doodle from '../components/Doodle.astro';
+import Faq from '../components/Faq.astro';
+import { restaurant, links } from '../config/restaurant';
+
+const a = restaurant.address;
+---
+
+<Base
+  path="visit/"
+  title="Visit Us | K Bar, 1118 Virginia Ave, Cumberland, MD"
+  description="Find K Bar at 1118 Virginia Avenue, Cumberland, Maryland 21502. Hours, directions, phone (301) 777-9748 and online ordering through DoorDash."
+>
+  <PageHero kicker="Visit us" title="Come <em>on in.</em>" doodle="cup">
+    <p class="visit-status" data-status-wrap>
+      <span class="visit-status__dot" aria-hidden="true"></span>
+      <span data-status>Mon–Fri from 8 AM · Sat 7 AM–12 PM · Sun closed</span>
+    </p>
+  </PageHero>
+
+  <section class="section paper paper--ivory contact" aria-label="Contact and hours">
+    <div class="wrap contact__grid">
+      <div class="card card--address" data-reveal>
+        <h2 class="h3 card__h"><Icon name="pin" size={22} /> Address</h2>
+        <address class="card__addr">
+          <strong>{restaurant.name}</strong><br />
+          {a.street}<br />
+          {a.city}, {a.state} {a.zip}
+        </address>
+        <div class="card__actions">
+          <a class="btn" href={links.directions} target="_blank" rel="noopener"><Icon name="pin" /> Get directions</a>
+        </div>
+
+        <h2 class="h3 card__h card__h--gap"><Icon name="phone" size={22} /> Phone</h2>
+        <p class="card__phone"><a href={restaurant.phoneHref} class="tnum">{restaurant.phoneDisplay}</a></p>
+        <p class="card__note">Call ahead for today’s specials, current menu or to ask about ordering by phone.</p>
+        <div class="card__actions">
+          <a class="btn btn--cream" href={restaurant.phoneHref}><Icon name="phone" /> Call now</a>
+        </div>
+
+        <h2 class="h3 card__h card__h--gap"><Icon name="bag" size={22} /> Order ahead</h2>
+        <p class="card__note">Pickup and delivery through K Bar’s DoorDash store.</p>
+        <div class="card__actions">
+          <a class="btn btn--mustard" href={links.doordash} target="_blank" rel="noopener"><Icon name="bag" /> Order on DoorDash</a>
+        </div>
+      </div>
+
+      <div class="contact__right">
+        <div class="card" data-reveal style="--d:1">
+          <h2 class="h3 card__h"><Icon name="clock" size={22} /> Hours</h2>
+          <HoursList />
+          <p class="card__note card__note--small">
+            Holiday hours can vary. Call {restaurant.phoneDisplay} before making a special trip.
+          </p>
+        </div>
+
+        <div class="map" data-reveal style="--d:2">
+          <iframe
+            title="Map showing K Bar at 1118 Virginia Avenue, Cumberland, Maryland"
+            src={links.mapEmbed}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="contact__aside">
+        <Doodle name="arrow-loop" size={44} />
+        Questions before you head over? Give the kitchen a call.
+      </p>
+    </div>
+  </section>
+
+  <Faq />
+</Base>
+
+<style>
+  .visit-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 10px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ivory);
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .visit-status__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+  :global(.visit-status.is-open) .visit-status__dot {
+    background: #3f8a2a;
+  }
+  :global(.visit-status.is-closed) .visit-status__dot {
+    background: var(--red);
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .contact__right {
+    display: grid;
+    gap: 32px;
+  }
+  .card {
+    padding: clamp(24px, 3vw, 36px);
+    background: var(--butter);
+    background-image: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+  }
+  .card--address {
+    background-color: var(--ivory);
+    box-shadow: 8px 8px 0 var(--red);
+  }
+  .card__h {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .card__h--gap {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 2px dotted var(--line-strong);
+  }
+  .card__addr {
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .card__addr strong {
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+    font-size: 28px;
+  }
+  .card__phone a {
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    font-size: clamp(26px, 7.4vw, 40px);
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .card__phone a:hover {
+    color: var(--red);
+  }
+  .card__note {
+    color: var(--ink-2);
+    margin: 8px 0 20px;
+  }
+  .card__note--small {
+    font-size: 14px;
+    margin: 20px 0 0;
+  }
+  .card__actions .btn {
+    width: 100%;
+  }
+  .map {
+    position: relative;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--butter);
+    aspect-ratio: 16 / 10;
+  }
+  .map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .map__open {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--ivory);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .contact__aside {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    font-size: 22px;
+    color: var(--red);
+  }
+  @media (max-width: 899px) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .map {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

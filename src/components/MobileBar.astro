@@ -1,0 +1,73 @@
+---
+import { restaurant, links } from '../config/restaurant';
+import { withBase } from '../lib/url';
+import Icon from './Icon.astro';
+---
+
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href={withBase('menu/')}>
+    <Icon name="book" size={22} />
+    <span>Menu</span>
+  </a>
+  <a href={restaurant.phoneHref}>
+    <Icon name="phone" size={22} />
+    <span>Call</span>
+  </a>
+  <a href={links.directions} target="_blank" rel="noopener">
+    <Icon name="pin" size={22} />
+    <span>Directions</span>
+  </a>
+  <a class="mobile-bar__order" href={links.doordash} target="_blank" rel="noopener">
+    <Icon name="bag" size={22} />
+    <span>Order</span>
+  </a>
+</nav>
+
+<style>
+  .mobile-bar {
+    display: none;
+  }
+  @media (max-width: 899px) {
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.3fr;
+      gap: 0;
+      background: var(--ivory);
+      border-top: 2px solid var(--ink);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mobile-bar a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 64px;
+      font-family: var(--f-cond);
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      border-right: 1px solid var(--line);
+    }
+    .mobile-bar a:active {
+      background: var(--butter);
+    }
+    .mobile-bar__order {
+      background: var(--red);
+      color: var(--ivory) !important;
+      border-right: 0 !important;
+      font-weight: 600 !important;
+    }
+    .mobile-bar .mobile-bar__order:active {
+      background: var(--red-deep);
+    }
+  }
+</style>

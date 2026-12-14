@@ -1,0 +1,38 @@
+---
+/** Five diner stars with partial fill for a rating, e.g. 4.6. */
+interface Props {
+  rating: number;
+  size?: number;
+  class?: string;
+}
+const { rating, size = 22, class: cls } = Astro.props;
+const id = `st-${Math.random().toString(36).slice(2, 8)}`;
+const star = 'M12 2.2l2.9 6.4 7 .7-5.2 4.7 1.5 6.9L12 17.4l-6.2 3.5 1.5-6.9L2.1 9.3l7-.7L12 2.2Z';
+---
+
+<span class:list={['stars', cls]} role="img" aria-label={`${rating} out of 5 stars`}>
+  {
+    [0, 1, 2, 3, 4].map((i) => {
+      const fill = Math.max(0, Math.min(1, rating - i));
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id={`${id}-${i}`}>
+              <stop offset={fill} stop-color="currentColor" />
+              <stop offset={fill} stop-color="currentColor" stop-opacity="0.18" />
+            </linearGradient>
+          </defs>
+          <path d={star} fill={`url(#${id}-${i})`} stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+        </svg>
+      );
+    })
+  }
+</span>
+
+<style>
+  .stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--mustard);
+  }
+</style>

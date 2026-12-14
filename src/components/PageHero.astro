@@ -1,0 +1,83 @@
+---
+/** Header band for inner pages: kicker, big title, optional lede and a slot for actions. */
+import Doodle, { type DoodleName } from './Doodle.astro';
+
+interface Props {
+  kicker: string;
+  title: string;
+  lede?: string;
+  doodle?: DoodleName;
+  tone?: 'cream' | 'red';
+}
+const { kicker, title, lede, doodle = 'star', tone = 'cream' } = Astro.props;
+---
+
+<section class:list={['page-hero', tone === 'red' ? 'on-red' : 'paper']}>
+  <div class="wrap page-hero__inner">
+    <div class="page-hero__text">
+      <p class:list={['kicker', { 'text-red': tone === 'cream' }]}>{kicker}</p>
+      <h1 class="display h1" set:html={title} />
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+    <Doodle name={doodle} size={120} class="page-hero__doodle" />
+  </div>
+  <div class:list={['checker', tone === 'red' && 'checker--cream']} aria-hidden="true"></div>
+</section>
+
+<style>
+  .page-hero__inner {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 80px);
+  }
+  .page-hero__text {
+    display: grid;
+    gap: 20px;
+    max-width: 880px;
+    min-width: 0;
+  }
+  .page-hero .h1 :global(em) {
+    font-style: normal;
+    color: var(--red);
+  }
+  .on-red.page-hero .h1 :global(em) {
+    color: var(--mustard);
+  }
+  :global(.page-hero__doodle) {
+    flex: none;
+    color: var(--red);
+    opacity: 0.9;
+    transform: rotate(-8deg);
+  }
+  .on-red :global(.page-hero__doodle) {
+    color: var(--mustard);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .page-hero__text > :global(*) {
+      animation: ph-rise 640ms var(--ease) both;
+    }
+    .page-hero__text > :global(*:nth-child(2)) {
+      animation-delay: 80ms;
+    }
+    .page-hero__text > :global(*:nth-child(3)) {
+      animation-delay: 160ms;
+    }
+    .page-hero__text > :global(*:nth-child(4)) {
+      animation-delay: 240ms;
+    }
+  }
+  @keyframes ph-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @media (max-width: 699px) {
+    :global(.page-hero__doodle) {
+      display: none;
+    }
+  }
+</style>

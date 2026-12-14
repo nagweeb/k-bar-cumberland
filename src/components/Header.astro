@@ -1,0 +1,428 @@
+---
+import { nav, restaurant, links } from '../config/restaurant';
+import { withBase } from '../lib/url';
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+const isCurrent = (href: string) => current === href;
+---
+
+<div class="announce">
+  <div class="wrap announce__inner">
+    <span class="announce__loc">
+      <Icon name="pin" size={14} />
+      Cumberland, Maryland
+    </span>
+    <span class="announce__status" data-status-wrap>
+      <span class="dot" data-status-dot aria-hidden="true"></span>
+      <span data-status data-status-format="text">Mon–Fri from 8 AM · Sat 7 AM–12 PM</span>
+    </span>
+    <a class="announce__phone" href={restaurant.phoneHref}>
+      <Icon name="phone" size={14} />
+      <span class="tnum">{restaurant.phoneDisplay}</span>
+    </a>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="site-header__logo" href={withBase('')} aria-label="K Bar home">
+      <Wordmark size="sm" />
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--sm site-header__order" href={links.doordash} target="_blank" rel="noopener">
+        Order Online
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-open
+      >
+        <Icon name="menu" size={24} />
+        <span class="sr-only">Open menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu on-red" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-menu>
+  <div class="mobile-menu__top">
+    <a href={withBase('')} aria-label="K Bar home" class="mobile-menu__logo">
+      <Wordmark size="sm" tone="cream" />
+    </a>
+    <button class="menu-close" type="button" data-menu-close>
+      <Icon name="close" size={24} />
+      <span class="sr-only">Close menu</span>
+    </button>
+  </div>
+  <nav aria-label="Mobile" class="mobile-menu__nav">
+    <ul>
+      {
+        nav.map((item, i) => (
+          <li style={`--i:${i}`}>
+            <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              <span class="mobile-menu__num tnum">0{i + 1}</span>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--cream" href={links.doordash} target="_blank" rel="noopener">
+      <Icon name="bag" /> Order on DoorDash
+    </a>
+    <a class="btn btn--ghost" href={restaurant.phoneHref}>
+      <Icon name="phone" /> Call {restaurant.phoneDisplay}
+    </a>
+    <p class="mobile-menu__addr">{restaurant.address.street}, {restaurant.address.city}, {restaurant.address.stateCode}</p>
+  </div>
+  <div class="checker checker--cream" aria-hidden="true"></div>
+</div>
+
+<style>
+  .announce {
+    background: var(--red);
+    color: var(--butter);
+    font-family: var(--f-cond);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 61;
+  }
+  .announce__inner {
+    min-height: var(--announce-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .announce__loc,
+  .announce__phone,
+  .announce__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .announce__phone {
+    text-decoration: none;
+    /* 44px tap target inside the 40px bar */
+    min-height: 44px;
+    margin-block: -2px;
+    padding-inline: 4px;
+  }
+  .announce__phone:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--butter);
+    opacity: 0.5;
+    flex: none;
+  }
+  :global([data-status-wrap].is-open) .dot {
+    background: #9fe07a;
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgb(159 224 122 / 0.25);
+  }
+  @media (max-width: 719px) {
+    .announce__loc {
+      display: none;
+    }
+    .announce__inner {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgb(255 251 242 / 0.96);
+    border-bottom: 2px solid transparent;
+    transition:
+      border-color var(--t-med) var(--ease),
+      box-shadow var(--t-med) var(--ease);
+  }
+  @supports (backdrop-filter: blur(8px)) {
+    .site-header {
+      background: rgb(255 251 242 / 0.9);
+      backdrop-filter: saturate(1.2) blur(8px);
+    }
+  }
+  .site-header.is-scrolled {
+    border-bottom-color: var(--ink);
+    box-shadow: 0 4px 0 rgb(36 33 30 / 0.06);
+  }
+  .site-header__inner {
+    height: var(--header-h);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+  .site-header__logo {
+    text-decoration: none;
+    justify-self: start;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: 4px;
+  }
+  .site-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    transition: color var(--t-fast) var(--ease);
+  }
+  .site-nav a::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 8px;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-med) var(--ease);
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--red);
+  }
+  .site-nav a:hover::after,
+  .site-nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .site-header__actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .menu-toggle,
+  .menu-close {
+    display: none;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--ivory);
+    cursor: pointer;
+  }
+
+  @media (max-width: 999px) {
+    .site-nav {
+      display: none;
+    }
+    .site-header__inner {
+      grid-template-columns: 1fr auto;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 899px) {
+    /* The bottom bar carries Order on small screens */
+    .site-header__order {
+      display: none;
+    }
+  }
+
+  /* ---------- mobile menu ---------- */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--red);
+    color: var(--butter);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .mobile-menu[hidden] {
+    display: none;
+  }
+  .mobile-menu__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-h);
+    padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--cream-line);
+    flex: none;
+  }
+  .mobile-menu__logo {
+    text-decoration: none;
+  }
+  .menu-close {
+    display: inline-flex;
+    background: transparent;
+    border-color: var(--butter);
+    color: var(--butter);
+  }
+  .mobile-menu__nav {
+    padding: 16px var(--gutter);
+    flex: 1 0 auto;
+  }
+  .mobile-menu__nav li {
+    border-bottom: 1px solid var(--cream-line);
+  }
+  .mobile-menu__nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    min-height: 56px;
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+    font-size: clamp(34px, 10vw, 48px);
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .mobile-menu__nav a[aria-current='page'] {
+    color: var(--mustard);
+  }
+  .mobile-menu__num {
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    width: 24px;
+  }
+  .mobile-menu__foot {
+    display: grid;
+    gap: 16px;
+    padding: 16px var(--gutter) calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-menu__foot .btn {
+    width: 100%;
+  }
+  .mobile-menu__addr {
+    font-size: 14px;
+    opacity: 0.8;
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu:not([hidden]) {
+      animation: menu-in 260ms var(--ease);
+    }
+    .mobile-menu:not([hidden]) li {
+      animation: item-in 420ms var(--ease) both;
+      animation-delay: calc(60ms + var(--i) * 40ms);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes item-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function focusables() {
+    return menu ? [...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')] : [];
+  }
+  function open() {
+    if (!menu) return;
+    menu.hidden = false;
+    document.body.classList.add('is-locked');
+    openBtn?.setAttribute('aria-expanded', 'true');
+    closeBtn?.focus();
+    document.addEventListener('keydown', onKey);
+  }
+  function close(returnFocus = true) {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    document.body.classList.remove('is-locked');
+    openBtn?.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('keydown', onKey);
+    if (returnFocus) openBtn?.focus();
+  }
+  function onKey(e: KeyboardEvent) {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = focusables();
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+  openBtn?.addEventListener('click', open);
+  closeBtn?.addEventListener('click', () => close());
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => close(false)));
+  // Close if the viewport grows past the mobile breakpoint while open
+  window.matchMedia('(min-width: 1000px)').addEventListener('change', (e) => e.matches && close(false));
+</script>

@@ -1,0 +1,94 @@
+---
+import { restaurant, links } from '../config/restaurant';
+import { withBase } from '../lib/url';
+import HoursList from './HoursList.astro';
+import Icon from './Icon.astro';
+import Doodle from './Doodle.astro';
+
+const a = restaurant.address;
+---
+
+<section class="section visit paper paper--ivory" aria-labelledby="visit-title">
+  <div class="wrap visit__grid">
+    <div class="visit__left" data-reveal>
+      <p class="kicker text-red">Visit us</p>
+      <h2 id="visit-title" class="display h2">Come on in.</h2>
+      <div class="sign" role="img" aria-label={`${a.street}, ${a.city}, ${a.stateCode}`}>
+        <span class="sign__num tnum">1118</span>
+        <span class="sign__street">Virginia Ave</span>
+        <span class="sign__city">Cumberland · MD {a.zip}</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href={links.directions} target="_blank" rel="noopener"><Icon name="pin" /> Get directions</a>
+        <a class="btn btn--cream" href={restaurant.phoneHref}><Icon name="phone" /> Call us</a>
+      </div>
+      <a class="link-arrow" href={withBase('visit/')}>Map and visit details <Icon name="arrow" /></a>
+    </div>
+    <div class="visit__right" data-reveal style="--d:1">
+      <h3 class="h3 visit__h">
+        <Doodle name="cup" size={36} /> Hours
+      </h3>
+      <HoursList />
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(48px, 7vw, 112px);
+    align-items: start;
+  }
+  .visit__left {
+    display: grid;
+    gap: 28px;
+    justify-items: start;
+  }
+  .sign {
+    display: grid;
+    gap: 4px;
+    padding: 20px 28px 18px;
+    background: var(--sage);
+    color: var(--ivory);
+    border-radius: 8px;
+    border: 3px solid var(--ivory);
+    box-shadow:
+      0 0 0 2px var(--sage),
+      6px 8px 0 2px rgb(36 33 30 / 0.2);
+    transform: rotate(-1.5deg);
+  }
+  .sign__num {
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: 0.2em;
+  }
+  .sign__street {
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .sign__city {
+    font-family: var(--f-cond);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.88;
+  }
+  .visit__h {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  @media (max-width: 899px) {
+    .visit__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

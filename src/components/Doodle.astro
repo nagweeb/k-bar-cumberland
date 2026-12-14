@@ -1,0 +1,60 @@
+---
+/**
+ * Hand-drawn diner illustrations. Single color (currentColor), drawn on a 64px grid
+ * with a slightly uneven stroke so they read as ink on a printed menu.
+ */
+export type DoodleName =
+  | 'cup'
+  | 'burger'
+  | 'fish'
+  | 'basket'
+  | 'bowl'
+  | 'fries'
+  | 'star'
+  | 'pie'
+  | 'fork-knife'
+  | 'arrow-curl'
+  | 'arrow-loop'
+  | 'mountains'
+  | 'sparkle';
+interface Props {
+  name: DoodleName;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+const { name, size = 48, class: cls, label } = Astro.props;
+const art: Record<DoodleName, string> = {
+  cup: `<path d="M12 26h32v14a12 12 0 0 1-12 12h-8a12 12 0 0 1-12-12V26Z"/><path d="M44 30h4a6 6 0 0 1 0 12h-5"/><path d="M8 56h40"/><path d="M22 20c-2-3 2-5 0-9M30 20c-2-3 2-5 0-9M38 20c-2-3 2-5 0-9"/>`,
+  burger: `<path d="M10 28c0-10 10-16 22-16s22 6 22 16H10Z"/><path d="M8 34c4-3 8 3 12 0s8 3 12 0 8 3 12 0 8 3 12 0"/><rect x="9" y="38" width="46" height="6" rx="3"/><path d="M11 48h42a0 0 0 0 1 0 0 6 6 0 0 1-6 6H17a6 6 0 0 1-6-6Z"/><path d="M24 18l1 1M33 16l1 1M41 19l1 1"/>`,
+  fish: `<path d="M8 32c8-10 22-12 34-6l12-8v28l-12-8c-12 6-26 4-34-6Z"/><circle cx="18" cy="30" r="1.6" fill="currentColor"/><path d="M28 26c2 4 2 8 0 12"/>`,
+  basket: `<path d="M8 28h48l-6 24H14L8 28Z"/><path d="M16 28l4 24M26 28l1 24M38 28l-1 24M48 28l-4 24M10 37h44M12 45h40"/><path d="M18 28c0-8 6-14 14-14s14 6 14 14"/>`,
+  bowl: `<path d="M8 30h48c0 12-10 22-24 22S8 42 8 30Z"/><path d="M20 56h24"/><path d="M24 24c-2-3 2-5 0-9M32 24c-2-3 2-5 0-9M40 24c-2-3 2-5 0-9"/>`,
+  fries: `<path d="M16 26h32l-5 30H21l-5-30Z"/><path d="M20 26l-2-16M27 26V8M34 26l1-18M41 26l3-15M24 26l1-12M37 26l-1-11"/><path d="M26 40c2 3 10 3 12 0"/>`,
+  star: `<path d="M32 8l6.5 15.5L55 25l-12.5 11 4 17L32 44l-14.5 9 4-17L9 25l16.5-1.5L32 8Z"/>`,
+  pie: `<path d="M6 40 50 18c6 6 8 14 8 22H6Z"/><path d="M6 40v6h52v-6"/><path d="M18 34l4 6M28 29l5 11M38 24l6 16"/>`,
+  'fork-knife': `<path d="M20 8v14a6 6 0 0 0 12 0V8M26 8v48"/><path d="M44 8c-6 4-8 14-6 24h6v24"/>`,
+  'arrow-curl': `<path d="M8 12c20-6 40 4 42 26"/><path d="M40 32l10 8 6-12"/>`,
+  'arrow-loop': `<path d="M6 40c10 2 18-4 16-12s-12-6-10 2 18 12 34 2"/><path d="M40 26l8 6-8 7"/>`,
+  mountains: `<path d="M2 52l14-22 8 10 12-20 12 16 8-8 6 24"/><path d="M30 28l6-8 5 7"/><path d="M2 56h60"/>`,
+  sparkle: `<path d="M32 6c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20Z"/>`,
+};
+const filled = name === 'star' || name === 'sparkle';
+---
+
+<svg
+  class={cls}
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill={filled ? 'currentColor' : 'none'}
+  stroke="currentColor"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={art[name]}
+/>

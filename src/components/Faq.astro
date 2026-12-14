@@ -1,0 +1,111 @@
+---
+import { faqs, restaurant } from '../config/restaurant';
+import Icon from './Icon.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<section class="section faq paper" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div class="faq__head" data-reveal>
+      <p class="kicker text-red">Good to know</p>
+      <h2 id="faq-title" class="display h2">Questions,<br />answered</h2>
+      <p class="lede">Anything else? The phone is the fastest way to reach the kitchen.</p>
+      <a class="btn btn--cream" href={restaurant.phoneHref}><Icon name="phone" /> {restaurant.phoneDisplay}</a>
+    </div>
+    <div class="faq__list" data-reveal style="--d:1">
+      {
+        faqs.map((f) => (
+          <details class="faq__item">
+            <summary>
+              <span>{f.q}</span>
+              <Icon name="plus" size={22} class="faq__icon" />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  .faq__head {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+  .faq__list {
+    border-top: 2px solid var(--ink);
+  }
+  .faq__item {
+    border-bottom: 2px solid var(--ink);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+    padding: 16px 4px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: clamp(19px, 1.8vw, 22px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: color var(--t-fast) var(--ease);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--red);
+  }
+  :global(.faq__icon) {
+    flex: none;
+    color: var(--red);
+    transition: transform var(--t-med) var(--ease);
+  }
+  details[open] :global(.faq__icon) {
+    transform: rotate(45deg);
+  }
+  .faq__item p {
+    padding: 0 48px 24px 4px;
+    color: var(--ink-2);
+    max-width: 40em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] p {
+      animation: faq-in 320ms var(--ease);
+    }
+  }
+  @keyframes faq-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  @media (max-width: 899px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+    }
+    .faq__head {
+      position: static;
+    }
+  }
+</style>

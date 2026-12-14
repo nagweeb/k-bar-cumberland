@@ -1,0 +1,277 @@
+---
+import { Image } from 'astro:assets';
+import { links, ratings } from '../config/restaurant';
+import { photos } from '../config/photos';
+import { withBase } from '../lib/url';
+import Stamp from './Stamp.astro';
+import Stars from './Stars.astro';
+import Icon from './Icon.astro';
+import Doodle from './Doodle.astro';
+
+const google = ratings.find((r) => r.platform === 'Google')!;
+const burger = photos['burger-cutout'];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__copy paper">
+    <div class="hero__copy-inner">
+      <p class="kicker text-red hero__kicker">Cumberland, Maryland</p>
+      <h1 id="hero-title" class="display hero__title">
+        <span class="line" style="--d:0">Good food.</span>
+        <span class="line" style="--d:1">Good people.</span>
+        <span class="line text-red" style="--d:2">Three generations.</span>
+      </h1>
+      <p class="lede hero__lede">
+        From early morning breakfasts to burgers and fresh-cut fries, K Bar brings the comfort of a home-cooked meal
+        to Virginia Avenue.
+      </p>
+      <div class="btn-row hero__actions">
+        <a class="btn" href={withBase('menu/')}>Explore our menu <Icon name="arrow" /></a>
+        <a class="btn btn--cream" href={links.doordash} target="_blank" rel="noopener"><Icon name="bag" /> Order online</a>
+      </div>
+      <a class="hero__rating" href={google.url} target="_blank" rel="noopener">
+        <Stars rating={google.score} size={20} />
+        <span><strong class="tnum">{google.score}</strong> stars on Google</span>
+        <span class="hero__rating-sep" aria-hidden="true">·</span>
+        <span>{google.countLabel.replace('reviews', 'Google reviews')}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__stage on-red">
+    <svg class="hero__rays" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <g>
+        {
+          Array.from({ length: 36 }, (_, i) => (
+            <path d="M400 400 L392 -400 L408 -400 Z" transform={`rotate(${i * 10} 400 400)`} />
+          ))
+        }
+      </g>
+    </svg>
+    <div class="hero__plate" aria-hidden="true"></div>
+    <Image
+      class="hero__burger"
+      src={burger.src}
+      alt={burger.alt}
+      widths={[480, 720, 960, 1280, 1600]}
+      sizes="(max-width: 899px) 92vw, 46vw"
+      loading="eager"
+      fetchpriority="high"
+      format="webp"
+      quality={82}
+    />
+    <Stamp class="hero__stamp" size={176} />
+    <p class="hero__note" aria-hidden="true">
+      <span>The bacon<br />cheeseburger</span>
+      <Doodle name="arrow-curl" size={56} />
+    </p>
+  </div>
+  <div class="checker hero__checker" aria-hidden="true"></div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    min-height: clamp(640px, calc(100svh - var(--header-h) - var(--announce-h)), 880px);
+  }
+  .hero__copy {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 64px clamp(24px, 4vw, 64px) 88px var(--gutter);
+  }
+  .hero__copy-inner {
+    width: 100%;
+    max-width: 620px;
+    display: grid;
+    gap: 24px;
+  }
+  .hero__title {
+    font-size: clamp(44px, 5.5vw, 92px);
+    display: grid;
+    gap: 0.04em;
+  }
+  .hero__title .line {
+    display: block;
+  }
+  .hero__lede {
+    max-width: 30em;
+  }
+  .hero__actions {
+    margin-top: 8px;
+  }
+  .hero__rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    width: fit-content;
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding-block: 8px;
+  }
+  .hero__rating :global(.stars) {
+    color: var(--red);
+  }
+  .hero__rating strong {
+    color: var(--ink);
+  }
+  .hero__rating:hover span:not(.hero__rating-sep) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hero__stage {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: end center;
+    padding: 72px 6% 0;
+    isolation: isolate;
+  }
+  .hero__rays {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    width: 170%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    fill: var(--red-deep);
+    opacity: 0.9;
+    z-index: -2;
+  }
+  .hero__plate {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 88%;
+    aspect-ratio: 1;
+    transform: translate(-50%, 50%);
+    border-radius: 50%;
+    background: var(--burgundy);
+    z-index: -1;
+  }
+  .hero__burger {
+    position: relative;
+    width: min(100%, 680px);
+    height: auto;
+    margin-bottom: 6px; /* the flat cut of the bun tucks behind the checker strip */
+    filter: drop-shadow(0 28px 24px rgb(48 10 8 / 0.45));
+  }
+  :global(.hero__stamp) {
+    position: absolute;
+    top: 40px;
+    left: 32px;
+    transform: rotate(-12deg);
+    transition: transform 900ms var(--ease);
+    filter: drop-shadow(3px 4px 0 rgb(36 33 30 / 0.35));
+  }
+  .hero__stage:hover :global(.hero__stamp) {
+    transform: rotate(-4deg);
+  }
+  .hero__note {
+    position: absolute;
+    right: 28px;
+    top: 56px;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    font-size: 19px;
+    line-height: 1.05;
+    color: var(--butter);
+    text-align: right;
+    transform: rotate(4deg);
+  }
+  .hero__note :global(svg) {
+    transform: scaleX(-1) rotate(-30deg) translate(-12px, 24px);
+    color: var(--mustard);
+  }
+  .hero__checker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+  }
+
+  /* Entrance: headline lines and the burger, once, short */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__title .line {
+      animation: rise 700ms var(--ease) both;
+      animation-delay: calc(80ms + var(--d) * 110ms);
+    }
+    .hero__burger {
+      animation: burger-in 900ms var(--ease) 120ms both;
+    }
+    :global(.hero__stamp) {
+      animation: stamp-in 700ms var(--ease) 520ms both;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.4em);
+    }
+  }
+  @keyframes burger-in {
+    from {
+      opacity: 0;
+      transform: translateY(32px) scale(0.97);
+    }
+  }
+  @keyframes stamp-in {
+    from {
+      opacity: 0;
+      transform: rotate(-40deg) scale(1.3);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .hero__note {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+    .hero__copy {
+      padding: 40px var(--gutter) 48px;
+      justify-content: flex-start;
+    }
+    .hero__copy-inner {
+      max-width: 640px;
+      gap: 20px;
+    }
+    .hero__title {
+      /* "GENERATIONS." is ~7.6em wide; keep it inside the column at 320px */
+      font-size: clamp(34px, 10.8vw, 76px);
+    }
+    .hero__stage {
+      min-height: 0;
+      padding: 72px var(--gutter) 0;
+    }
+    .hero__burger {
+      width: min(92%, 560px);
+    }
+    :global(.hero__stamp) {
+      top: 16px;
+      left: 16px;
+      width: 116px !important;
+      height: 116px !important;
+    }
+  }
+  @media (max-width: 459px) {
+    .hero__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

@@ -1,0 +1,149 @@
+---
+import { Picture } from 'astro:assets';
+import { photos } from '../config/photos';
+import { withBase } from '../lib/url';
+import Stamp from './Stamp.astro';
+import Icon from './Icon.astro';
+import Doodle from './Doodle.astro';
+
+const mug = photos['coffee-red-mug'];
+const breakfast = photos['breakfast-home-fries'];
+---
+
+<section class="section story on-red" aria-labelledby="story-title">
+  <div class="wrap story__grid">
+    <div class="story__media" data-reveal>
+      <figure class="story__photo story__photo--a">
+        <Picture src={mug.src} alt={mug.alt} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 899px) 70vw, 30vw" loading="lazy" />
+      </figure>
+      <figure class="story__photo story__photo--b">
+        <Picture src={breakfast.src} alt={breakfast.alt} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 899px) 60vw, 24vw" loading="lazy" />
+      </figure>
+      <Stamp class="story__stamp" tone="cream" size={148} text="Home-Style Cooking ★ Virginia Avenue ★ " center="K" />
+    </div>
+
+    <div class="story__copy">
+      <p class="kicker" data-reveal>Our story</p>
+      <h2 id="story-title" class="display h2" data-reveal style="--d:1">
+        Three generations.<br /><span class="story__accent">One neighborhood table.</span>
+      </h2>
+      <div class="story__text" data-reveal style="--d:2">
+        <p>
+          For three generations, the same family has kept K Bar rooted in the traditions of home-style American cooking.
+        </p>
+        <p>
+          Here on Virginia Avenue in Cumberland, the focus has always been simple. Serve good food, make people feel
+          welcome and give them a reason to come back.
+        </p>
+      </div>
+      <div class="story__foot" data-reveal style="--d:3">
+        <a class="btn btn--cream" href={withBase('our-story/')}>Read our story <Icon name="arrow" /></a>
+        <p class="story__loc">
+          <Doodle name="mountains" size={44} />
+          <span>Cumberland, MD<br /><span class="tnum">39.63° N, 78.77° W</span></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story {
+    overflow: hidden;
+  }
+  .story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(48px, 7vw, 112px);
+    align-items: center;
+  }
+  .story__media {
+    position: relative;
+    min-height: 560px;
+  }
+  .story__photo {
+    position: absolute;
+    background: var(--ivory);
+    padding: 12px 12px 40px;
+    box-shadow: 8px 10px 0 rgb(36 33 30 / 0.28);
+  }
+  .story__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .story__photo--a {
+    width: 64%;
+    aspect-ratio: 4 / 5;
+    left: 0;
+    top: 0;
+    transform: rotate(-4deg);
+  }
+  .story__photo--b {
+    width: 52%;
+    aspect-ratio: 1;
+    right: 0;
+    bottom: 0;
+    transform: rotate(3deg);
+  }
+  .story__photo :global(picture) {
+    height: 100%;
+  }
+  :global(.story__stamp) {
+    position: absolute;
+    right: 8%;
+    top: 4%;
+    transform: rotate(10deg);
+  }
+  .story__copy {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .story__accent {
+    color: var(--mustard);
+  }
+  .story__text {
+    display: grid;
+    gap: 16px;
+    font-size: 18px;
+    color: rgb(255 244 220 / 0.9);
+    max-width: 34em;
+  }
+  .story__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 40px;
+    margin-top: 8px;
+  }
+  .story__loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--f-cond);
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--mustard-ink);
+  }
+  @media (max-width: 899px) {
+    .story__grid {
+      grid-template-columns: 1fr;
+    }
+    .story__media {
+      min-height: 0;
+      aspect-ratio: 1 / 0.95;
+      max-width: 560px;
+      width: 100%;
+      margin-inline: auto;
+      order: 2;
+    }
+    :global(.story__stamp) {
+      width: 112px !important;
+      height: 112px !important;
+    }
+  }
+</style>
+

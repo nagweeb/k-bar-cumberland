@@ -1,0 +1,407 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import OrderCta from '../components/OrderCta.astro';
+import { gallery, galleryFilters, photos } from '../config/photos';
+
+const items = await Promise.all(
+  gallery.map(async (g) => {
+    const p = photos[g.photo];
+    const large = await getImage({ src: p.src, width: 1600, format: 'webp', quality: 80 });
+    return { ...g, p, large: large.src };
+  }),
+);
+---
+
+<Base
+  path="gallery/"
+  title="Gallery | K Bar, Cumberland, MD"
+  description="Burgers, breakfast plates, fried chicken and seafood, fresh-cut fries and homemade pie: a look at the kind of home-style cooking served at K Bar in Cumberland, Maryland."
+>
+  <PageHero
+    kicker="Gallery"
+    title="Pulled from the <em>photo album</em>"
+    lede="A taste of the diner classics on the K Bar menu. These are representative photos for this design concept and are ready to be swapped for the restaurant’s own."
+    doodle="sparkle"
+  />
+
+  <section class="section paper gallery" aria-label="Photo gallery">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter photos">
+        {
+          galleryFilters.map((f, i) => (
+            <button type="button" class="filter" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <ul class="album" data-album>
+        {
+          items.map((it, i) => (
+            <li class="snap" data-cat={it.category} style={`--r:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg`}>
+              <button
+                type="button"
+                class="snap__btn"
+                data-open={i}
+                data-full={it.large}
+                data-alt={it.p.alt}
+                data-caption={it.caption}
+                aria-label={`Open photo: ${it.caption}`}
+              >
+                <Picture
+                  src={it.p.src}
+                  alt={it.p.alt}
+                  formats={['avif', 'webp']}
+                  widths={[360, 560, 800]}
+                  sizes="(max-width: 599px) 92vw, (max-width: 999px) 46vw, 30vw"
+                  loading="eager"
+                  fetchpriority={i < 3 ? 'high' : 'low'}
+                  decoding="async"
+                />
+              </button>
+              <p class="snap__cap">{it.caption}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="small muted gallery__credit">Photos: Unsplash contributors, used under the Unsplash License. Full credits in the project files.</p>
+    </div>
+  </section>
+
+  <dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+    <div class="lightbox__frame">
+      <figure class="lightbox__figure">
+        <img data-lb-img alt="" />
+        <figcaption>
+          <span data-lb-cap></span>
+          <span class="lightbox__count tnum" data-lb-count></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lb-btn lb-prev" data-lb-prev><Icon name="chev-left" size={28} /><span class="sr-only">Previous photo</span></button>
+      <button type="button" class="lb-btn lb-next" data-lb-next><Icon name="chev-right" size={28} /><span class="sr-only">Next photo</span></button>
+      <button type="button" class="lb-btn lb-close" data-lb-close><Icon name="close" size={24} /><span class="sr-only">Close photo viewer</span></button>
+    </div>
+  </dialog>
+
+  <OrderCta />
+</Base>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 48px;
+  }
+  .filter {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ivory);
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
+  }
+  .filter:hover {
+    background: var(--butter);
+  }
+  .filter[aria-pressed='true'] {
+    background: var(--red);
+    color: var(--ivory);
+  }
+  .album {
+    columns: 3;
+    column-gap: 32px;
+  }
+  .snap {
+    break-inside: avoid;
+    margin-bottom: 36px;
+    padding: 12px 12px 0;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    box-shadow: 6px 8px 0 rgb(36 33 30 / 0.12);
+    transform: rotate(var(--r));
+    transition:
+      transform var(--t-med) var(--ease),
+      opacity var(--t-med) var(--ease);
+  }
+  .snap:hover {
+    transform: rotate(0deg) translateY(-4px);
+  }
+  .snap[hidden] {
+    display: none;
+  }
+  .snap.is-entering {
+    animation: snap-in 420ms var(--ease) both;
+  }
+  @keyframes snap-in {
+    from {
+      opacity: 0;
+      transform: rotate(var(--r)) translateY(12px);
+    }
+  }
+  .snap__btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .snap__btn :global(img) {
+    width: 100%;
+  }
+  .snap__cap {
+    padding: 12px 4px 14px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    font-size: 18px;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .gallery__credit {
+    text-align: center;
+    margin-top: 16px;
+  }
+  @media (max-width: 999px) {
+    .album {
+      columns: 2;
+      column-gap: 24px;
+    }
+  }
+  @media (max-width: 599px) {
+    .album {
+      columns: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snap.is-entering {
+      animation: none;
+    }
+  }
+
+  /* ---------- lightbox ---------- */
+  .lightbox {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--butter);
+    overflow: hidden;
+  }
+  .lightbox::backdrop {
+    background: rgb(36 33 30 / 0.94);
+  }
+  .lightbox[open] {
+    animation: lb-in 260ms var(--ease);
+  }
+  @keyframes lb-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .lightbox__frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 72px 88px calc(48px + env(safe-area-inset-bottom, 0px));
+    touch-action: pan-y;
+  }
+  .lightbox__figure {
+    display: grid;
+    gap: 12px;
+    max-width: 100%;
+    max-height: 100%;
+    justify-items: center;
+  }
+  .lightbox__figure img {
+    max-width: min(1200px, 100%);
+    max-height: calc(100dvh - 180px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 8px solid var(--ivory);
+    background: var(--ivory);
+  }
+  .lightbox__figure img.is-swapping {
+    animation: lb-swap 300ms var(--ease);
+  }
+  @keyframes lb-swap {
+    from {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+  .lightbox figcaption {
+    display: flex;
+    gap: 16px;
+    font-family: var(--f-cond);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .lightbox__count {
+    opacity: 0.7;
+  }
+  .lb-btn {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--butter);
+    border-radius: 50%;
+    background: rgb(36 33 30 / 0.6);
+    color: var(--butter);
+    cursor: pointer;
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
+  }
+  .lb-btn:hover {
+    background: var(--butter);
+    color: var(--ink);
+  }
+  .lb-prev {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lb-next {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lb-close {
+    right: 20px;
+    top: 16px;
+  }
+  @media (max-width: 699px) {
+    .lightbox__frame {
+      padding: 72px 12px calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+    .lb-prev,
+    .lb-next {
+      top: auto;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: none;
+    }
+    .lb-prev {
+      left: calc(50% - 64px);
+    }
+    .lb-next {
+      right: calc(50% - 64px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox[open],
+    .lightbox__figure img.is-swapping {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const snaps = [...document.querySelectorAll<HTMLElement>('[data-album] .snap')];
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      snaps.forEach((s) => {
+        const show = f === 'all' || s.dataset.cat === f;
+        const was = !s.hidden;
+        s.hidden = !show;
+        if (show && !was) {
+          s.classList.remove('is-entering');
+          void s.offsetWidth;
+          s.classList.add('is-entering');
+        }
+      });
+    }),
+  );
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const cap = dialog.querySelector<HTMLElement>('[data-lb-cap]')!;
+  const count = dialog.querySelector<HTMLElement>('[data-lb-count]')!;
+  const openers = [...document.querySelectorAll<HTMLButtonElement>('[data-open]')];
+  let current = 0;
+  let opener: HTMLElement | null = null;
+
+  const visible = () => openers.filter((b) => !b.closest<HTMLElement>('.snap')!.hidden);
+
+  function show(btn: HTMLButtonElement) {
+    const list = visible();
+    current = list.indexOf(btn);
+    img.classList.remove('is-swapping');
+    void img.offsetWidth;
+    img.classList.add('is-swapping');
+    img.src = btn.dataset.full ?? '';
+    img.alt = btn.dataset.alt ?? '';
+    cap.textContent = btn.dataset.caption ?? '';
+    count.textContent = `${current + 1} / ${list.length}`;
+  }
+  function step(d: number) {
+    const list = visible();
+    if (!list.length) return;
+    show(list[(current + d + list.length) % list.length]);
+  }
+  openers.forEach((b) =>
+    b.addEventListener('click', () => {
+      opener = b;
+      show(b);
+      dialog.showModal();
+      document.body.classList.add('is-locked');
+      dialog.querySelector<HTMLElement>('[data-lb-close]')?.focus();
+    }),
+  );
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('is-locked');
+    opener?.focus();
+  });
+  dialog.querySelector('[data-lb-close]')?.addEventListener('click', () => dialog.close());
+  dialog.querySelector('[data-lb-prev]')?.addEventListener('click', () => step(-1));
+  dialog.querySelector('[data-lb-next]')?.addEventListener('click', () => step(1));
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  // Click on the dark backdrop closes
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog || (e.target as HTMLElement).classList.contains('lightbox__frame')) dialog.close();
+  });
+  // Swipe
+  let x0: number | null = null;
+  let y0 = 0;
+  dialog.addEventListener('touchstart', (e) => {
+    x0 = e.touches[0].clientX;
+    y0 = e.touches[0].clientY;
+  }, { passive: true });
+  dialog.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+</script>

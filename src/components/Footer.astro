@@ -1,0 +1,265 @@
+---
+import { restaurant, links, nav, project, social } from '../config/restaurant';
+import { weeklyHours } from '../config/hours';
+import { rangeLabel } from '../lib/hours';
+import { withBase } from '../lib/url';
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+import Doodle from './Doodle.astro';
+
+const a = restaurant.address;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-red">
+  <div class="checker checker--cream" aria-hidden="true"></div>
+  <div class="wrap site-footer__main">
+    <div class="site-footer__brand">
+      <a href={withBase('')} aria-label="K Bar home" class="site-footer__logo">
+        <Wordmark tone="cream" size="lg" />
+      </a>
+      <p class="site-footer__line">
+        Breakfast, burgers and home-style cooking on Virginia Avenue. Three generations, one neighborhood table.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--cream" href={links.doordash} target="_blank" rel="noopener">
+          <Icon name="bag" /> Order on DoorDash
+        </a>
+      </div>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Find us</h2>
+      <address>
+        {restaurant.name}<br />
+        {a.street}<br />
+        {a.city}, {a.state} {a.zip}
+      </address>
+      <a class="site-footer__link" href={restaurant.phoneHref}><Icon name="phone" size={16} /> <span class="tnum">{restaurant.phoneDisplay}</span></a>
+      <a class="site-footer__link" href={links.directions} target="_blank" rel="noopener"><Icon name="pin" size={16} /> Google Maps</a>
+      <a class="site-footer__link" href={links.doordash} target="_blank" rel="noopener"><Icon name="bag" size={16} /> DoorDash</a>
+      {
+        social.map((s) => (
+          <a class="site-footer__link" href={s.url} target="_blank" rel="noopener">
+            <Icon name="external" size={16} /> {s.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Hours</h2>
+      <dl class="site-footer__hours tnum" data-hours-table>
+        {
+          weeklyHours.map((d) => (
+            <div data-day={d.day}>
+              <dt>{d.name.slice(0, 3)}</dt>
+              <dd>{rangeLabel(d)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__h">Explore</h2>
+      <ul class="site-footer__nav">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={withBase(n.href)}>{n.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap site-footer__base">
+    <Doodle name="fork-knife" size={28} class="site-footer__doodle" />
+    <p>© <span data-year>{year}</span> {restaurant.name}, Cumberland, Maryland</p>
+    {project.isConcept && <p class="site-footer__concept">{project.conceptNotice}</p>}
+    {
+      project.credit.show && (
+        <p class="site-footer__credit">
+          <a href={project.credit.url} target="_blank" rel="noopener">
+            {project.credit.label}
+          </a>
+        </p>
+      )
+    }
+    <a class="site-footer__top" href="#top">
+      <Icon name="arrow-up" size={18} /> Back to top
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    /* Fills the strip reserved for the mobile action bar with footer red */
+    margin-bottom: calc(-1 * var(--mobile-bar-h));
+    padding-bottom: var(--mobile-bar-h);
+  }
+  .site-footer__main {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 0.7fr;
+    gap: 48px;
+    padding-block: clamp(64px, 8vw, 104px) 56px;
+  }
+  .site-footer__brand {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+  }
+  .site-footer__logo {
+    text-decoration: none;
+    width: fit-content;
+  }
+  .site-footer__line {
+    max-width: 26em;
+    color: rgb(255 244 220 / 0.86);
+  }
+  .site-footer__h {
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mustard-ink);
+    margin-bottom: 16px;
+  }
+  .site-footer__col {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+  }
+  address {
+    font-style: normal;
+    margin-bottom: 12px;
+  }
+  .site-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    text-decoration: none;
+    width: fit-content;
+  }
+  .site-footer__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .site-footer__hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--cream-line);
+    font-size: 15px;
+  }
+  .site-footer__hours dt {
+    font-family: var(--f-cond);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .site-footer__hours :global(div.is-today) {
+    color: var(--mustard-ink);
+    font-weight: 600;
+  }
+  .site-footer__nav li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    text-decoration: none;
+    font-family: var(--f-cond);
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .site-footer__nav li a:hover {
+    color: var(--mustard-ink);
+  }
+  .site-footer__base {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px 24px;
+    padding-block: 24px 32px;
+    border-top: 1px solid var(--cream-line);
+    font-size: 14px;
+    color: rgb(255 244 220 / 0.94);
+  }
+  .site-footer__base > p:first-of-type {
+    grid-column: 2;
+  }
+  .site-footer__concept,
+  .site-footer__credit {
+    grid-column: 2;
+    font-size: 13px;
+  }
+  .site-footer__concept {
+    max-width: 62em;
+  }
+  .site-footer__credit a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--cream-line);
+  }
+  .site-footer__credit a:hover {
+    border-color: currentColor;
+  }
+  .site-footer__top {
+    grid-column: 3;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid var(--butter);
+    border-radius: var(--radius);
+    color: var(--butter);
+    text-decoration: none;
+    font-family: var(--f-cond);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
+  }
+  .site-footer__top:hover {
+    background: var(--butter);
+    color: var(--red);
+  }
+  :global(.site-footer__doodle) {
+    grid-row: 1;
+    color: var(--mustard);
+  }
+
+  @media (max-width: 999px) {
+    .site-footer__main {
+      grid-template-columns: 1fr 1fr;
+    }
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 599px) {
+    .site-footer__main {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .site-footer__base {
+      grid-template-columns: 1fr;
+    }
+    .site-footer__base > *,
+    .site-footer__base > p:first-of-type {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .site-footer__top {
+      justify-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Doodle from '../components/Doodle.astro';
+import { withBase } from '../lib/url';
+import { links } from '../config/restaurant';
+---
+
+<Base path="404/" title="Page not found | K Bar" description="This page isn’t on the menu.">
+  <section class="section paper nf">
+    <div class="wrap nf__inner">
+      <Doodle name="cup" size={96} />
+      <p class="kicker text-red">Error 404</p>
+      <h1 class="display h1">Not on <span class="text-red">the menu.</span></h1>
+      <p class="lede">The page you’re after has been cleared from the table. Try one of these instead.</p>
+      <div class="btn-row">
+        <a class="btn" href={withBase('')}>Back to the homepage</a>
+        <a class="btn btn--cream" href={withBase('menu/')}>See the menu</a>
+        <a class="btn btn--ghost" href={links.doordash} target="_blank" rel="noopener"><Icon name="bag" /> Order online</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf__inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 20px;
+    min-height: 50vh;
+    align-content: center;
+  }
+  .nf__inner :global(svg) {
+    color: var(--red);
+  }
+  .btn-row {
+    justify-content: center;
+  }
+</style>

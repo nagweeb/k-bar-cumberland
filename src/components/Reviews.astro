@@ -1,0 +1,162 @@
+---
+import { ratings, reviewThemes } from '../config/restaurant';
+import Stars from './Stars.astro';
+import Icon from './Icon.astro';
+import Doodle from './Doodle.astro';
+---
+
+<section class="section reviews paper" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="section-head section-head--center" data-reveal>
+      <p class="kicker text-red">Ratings</p>
+      <h2 id="reviews-title" class="display h2">Word around town</h2>
+      <p class="lede">What guests say most often, summed up from public reviews on Google and DoorDash.</p>
+    </div>
+
+    <div class="scores">
+      {
+        ratings.map((r, i) => (
+          <article class="score" data-reveal style={`--d:${i}`}>
+            <p class="score__platform">{r.platform}</p>
+            <p class="score__num tnum">
+              {r.score}
+              <span>/ 5</span>
+            </p>
+            <Stars rating={r.score} size={26} />
+            <p class="score__count">{r.countLabel}</p>
+            <a class="btn btn--sm btn--cream" href={r.url} target="_blank" rel="noopener">
+              {r.cta} <Icon name="external" size={16} />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="themes">
+      <p class="themes__title" data-reveal>
+        <Doodle name="arrow-loop" size={48} />
+        <span>The things people mention again and again</span>
+      </p>
+      <ul class="themes__list">
+        {
+          reviewThemes.map((t, i) => (
+            <li data-reveal style={`--d:${i % 3}`}>
+              <span class="themes__no tnum">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h3">{t.title}</h3>
+              <p>{t.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="themes__note small muted">
+        Ratings as listed on each platform at the time of writing. Themes summarize public feedback; they are not quotes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: clamp(56px, 7vw, 88px);
+  }
+  .score {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 32px 24px 28px;
+    background: var(--ivory);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: 6px 6px 0 var(--red);
+  }
+  .score:nth-child(2) {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .score__platform {
+    font-family: var(--f-cond);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .score__num {
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+    font-size: clamp(72px, 9vw, 112px);
+    line-height: 0.85;
+  }
+  .score__num span {
+    font-size: 0.3em;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .score :global(.stars) {
+    color: var(--red);
+  }
+  .score__count {
+    color: var(--ink-2);
+    margin-bottom: 8px;
+  }
+
+  .themes {
+    border-top: 2px solid var(--ink);
+    padding-top: 32px;
+  }
+  .themes__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    font-size: 22px;
+    color: var(--red);
+    margin-bottom: 32px;
+  }
+  .themes__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 48px;
+  }
+  .themes__list li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 4px 12px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .themes__no {
+    grid-row: span 2;
+    font-family: var(--f-cond);
+    font-size: 15px;
+    color: var(--red);
+    padding-top: 4px;
+  }
+  .themes__list p {
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+  .themes__note {
+    margin-top: 24px;
+  }
+  @media (max-width: 899px) {
+    .themes__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .scores {
+      grid-template-columns: 1fr;
+    }
+    .themes__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

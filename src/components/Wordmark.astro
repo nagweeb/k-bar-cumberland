@@ -1,0 +1,96 @@
+---
+/**
+ * K Bar wordmark: a cherry-red sign disc carrying the K, with "Bar" set like a
+ * hand-painted window sign and a small locator line underneath.
+ * tone="cream" swaps it for use on red backgrounds.
+ */
+interface Props {
+  tone?: 'red' | 'cream';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+const { tone = 'red', size = 'md', class: cls } = Astro.props;
+---
+
+<span class:list={['wordmark', `wordmark--${tone}`, `wordmark--${size}`, cls]} aria-label="K Bar" role="img">
+  <svg class="wordmark__disc" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="31" class="disc" />
+    <circle cx="32" cy="32" r="26.5" class="ring" fill="none" stroke-width="1.5" stroke-dasharray="2 3" />
+    <path class="k" d="M20 17h9v11.5L38.5 17H49L37.6 29.6 49.5 47H38.8l-7.7-11.6-2.1 2.3V47h-9V17Z" />
+  </svg>
+  <span class="wordmark__type" aria-hidden="true">
+    <span class="wordmark__bar">Bar</span>
+    <span class="wordmark__loc">Cumberland · Md</span>
+  </span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+    --c-disc: var(--red);
+    --c-k: var(--ivory);
+    --c-type: var(--red);
+    --c-loc: var(--ink);
+  }
+  .wordmark--cream {
+    --c-disc: var(--butter);
+    --c-k: var(--red);
+    --c-type: var(--butter);
+    --c-loc: var(--butter);
+  }
+  .wordmark__disc {
+    width: var(--disc, 48px);
+    height: var(--disc, 48px);
+    flex: none;
+    transition: transform var(--t-med) var(--ease);
+  }
+  .disc {
+    fill: var(--c-disc);
+  }
+  .ring {
+    stroke: var(--c-k);
+    opacity: 0.7;
+  }
+  .k {
+    fill: var(--c-k);
+  }
+  .wordmark__type {
+    display: grid;
+    gap: 2px;
+  }
+  .wordmark__bar {
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+    font-size: var(--bar, 34px);
+    letter-spacing: -0.02em;
+    color: var(--c-type);
+    line-height: 0.8;
+  }
+  .wordmark__loc {
+    font-family: var(--f-cond);
+    font-weight: 500;
+    font-size: var(--loc, 10px);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--c-loc);
+    padding-left: 2px;
+  }
+  .wordmark--sm {
+    --disc: 40px;
+    --bar: 28px;
+    --loc: 9px;
+  }
+  .wordmark--lg {
+    --disc: 88px;
+    --bar: 64px;
+    --loc: 13px;
+    gap: 16px;
+  }
+  a:hover .wordmark__disc {
+    transform: rotate(-8deg);
+  }
+</style>
