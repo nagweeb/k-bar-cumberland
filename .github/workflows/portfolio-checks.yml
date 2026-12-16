@@ -1,0 +1,26 @@
+name: Portfolio production checks
+on:
+  push:
+    branches: ["qa/portfolio-e0126109"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://${{ github.repository_owner }}.github.io
+      BASE_PATH: /${{ github.event.repository.name }}
+      INDEXABLE: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: acfef7ff4a441a248c56bc0dc8a7b3b616fd8336
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:hours
+      - run: npm run build
+      - run: test -s dist/index.html
