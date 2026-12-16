@@ -70,7 +70,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
 
   <section class="menu-page paper" aria-label="Full menu">
     <div class="wrap">
-      <ul class="legend" role="note" aria-label="How to read this menu">
+      <ul class="legend" aria-label="How to read this menu">
         <li><span class="legend-price tnum">$8.60</span> DoorDash ordering price. {priceNotice}</li>
         {
           hasHistorical && (
@@ -424,6 +424,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     flex: none;
   }
   .search-status {
+    overflow-wrap: anywhere;
     min-height: 0;
     font-family: var(--f-cond);
     letter-spacing: 0.06em;
@@ -752,13 +753,23 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
   const cats = [...document.querySelectorAll<HTMLElement>('[data-cat]')];
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-cat-link]')];
 
+  const normalize = (text: string) =>
+    text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const rows = cats.map((cat) => ({
+    cat,
+    items: [...cat.querySelectorAll<HTMLElement>('[data-item]')].map((item) => ({
+      item, text: item.dataset.searchText ?? '', normalized: normalize(item.dataset.searchText ?? ''),
+    })),
+  }));
+
   function filter() {
     const q = (input?.value ?? '').trim().toLowerCase();
+    const query = normalize(q);
     let total = 0;
-    for (const cat of cats) {
+    for (const { cat, items } of rows) {
       let n = 0;
-      cat.querySelectorAll<HTMLElement>('[data-item]').forEach((item) => {
-        const hit = !q || (item.dataset.searchText ?? '').includes(q);
+      items.forEach(({ item, text, normalized }) => {
+        const hit = !q || text.includes(q) || (!!query && normalized.includes(query));
         item.hidden = !hit;
         item.classList.toggle('is-hit', !!q && hit);
         if (hit) n++;
@@ -769,7 +780,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
     if (clear) clear.hidden = !q;
     sheet?.classList.toggle('is-searching', !!q);
     if (empty) empty.hidden = !(q && total === 0);
-    if (status) status.textContent = q ? (total ? `${total} ${total === 1 ? 'item' : 'items'} matching “${q}”` : '') : '';
+    if (status) status.textContent = q ? (total ? `${total} ${total === 1 ? 'item' : 'items'} matching “${q}”` : 'No matching menu items') : '';
   }
   input?.addEventListener('input', filter);
   clear?.addEventListener('click', () => {
@@ -791,7 +802,7 @@ const hasHistorical = categories.some((c) => c.items.some((i) => i.source === 'h
           a.classList.add('is-active');
           const strip = a.closest<HTMLElement>('.cats');
           if (strip && strip.scrollWidth > strip.clientWidth) {
-            strip.scrollTo({ left: a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+            strip.scrollTo({ left: a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
           }
         }
       }

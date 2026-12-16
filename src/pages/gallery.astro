@@ -76,7 +76,7 @@ const items = await Promise.all(
     <div class="lightbox__frame">
       <figure class="lightbox__figure">
         <img data-lb-img alt="" />
-        <figcaption>
+        <figcaption aria-live="polite" aria-atomic="true">
           <span data-lb-cap></span>
           <span class="lightbox__count tnum" data-lb-count></span>
           <span class="lightbox__credit" data-lb-credit></span>
@@ -368,6 +368,7 @@ const items = await Promise.all(
     img.classList.remove('is-swapping');
     void img.offsetWidth;
     img.classList.add('is-swapping');
+    img.onerror = () => { cap.textContent = 'This photo could not load. Try another photo.'; };
     img.src = btn.dataset.full ?? '';
     img.alt = btn.dataset.alt ?? '';
     cap.textContent = btn.dataset.caption ?? '';

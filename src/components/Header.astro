@@ -30,8 +30,9 @@ const isCurrent = (href: string) => current === href;
 
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
-    <a class="site-header__logo" href={withBase('')} aria-label="K Bar home">
+    <a class="site-header__logo" href={withBase('')}>
       <Wordmark size="sm" />
+      <span class="sr-only">Home</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">
@@ -68,8 +69,9 @@ const isCurrent = (href: string) => current === href;
 
 <div class="mobile-menu on-red" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-menu>
   <div class="mobile-menu__top">
-    <a href={withBase('')} aria-label="K Bar home" class="mobile-menu__logo">
+    <a href={withBase('')} class="mobile-menu__logo">
       <Wordmark size="sm" tone="cream" />
+      <span class="sr-only">Home</span>
     </a>
     <button class="menu-close" type="button" data-menu-close>
       <Icon name="close" size={24} />

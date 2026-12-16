@@ -97,8 +97,18 @@ const breakfast = photos['vegetable-soup'];
   }
   .story__copy {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     justify-items: start;
+  }
+  .story__copy > * {
+    min-width: 0;
+  }
+  @media (min-width: 900px) {
+    /* Keep NEIGHBORHOOD together in the narrow right-hand column. */
+    .story__copy .h2 {
+      font-size: min(4.8vw, 76px);
+    }
   }
   .story__accent {
     color: var(--mustard);
